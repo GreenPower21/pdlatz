@@ -2,7 +2,7 @@
 <html lang="es" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
     <title>Examen Interactivo: Adultez Media y Desarrollo</title>
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -43,64 +43,68 @@
             background-color: rgba(156, 163, 175, 0.3);
             border-radius: 20px;
         }
+        /* Prevenir la selección de texto rápida en toques sucesivos de botones */
+        .no-tap-highlight {
+            -webkit-tap-highlight-color: transparent;
+        }
     </style>
 </head>
-<body class="bg-slate-50 text-slate-800 font-sans min-h-screen transition-colors duration-300 dark:bg-slate-900 dark:text-slate-100">
+<body class="bg-slate-50 text-slate-800 font-sans min-h-screen transition-colors duration-300 dark:bg-slate-900 dark:text-slate-100 no-tap-highlight overflow-x-hidden">
 
     <div id="app" class="flex flex-col min-h-screen">
         
         <!-- Header / Barra Superior -->
         <header class="sticky top-0 z-40 bg-white/80 backdrop-blur-md border-b border-slate-200 dark:bg-slate-900/80 dark:border-slate-800 transition-colors">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-                <div class="flex items-center space-x-3">
-                    <div class="bg-indigo-600 text-white p-2 rounded-xl shadow-md shadow-indigo-500/20">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <div class="flex items-center space-x-2 sm:space-x-3">
+                    <div class="bg-indigo-600 text-white p-2 rounded-xl shadow-md shadow-indigo-500/20 shrink-0">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 sm:h-6 sm:w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
                         </svg>
                     </div>
                     <div>
-                        <h1 class="font-bold text-lg leading-tight tracking-tight text-slate-900 dark:text-white sm:text-xl">Adultez Media</h1>
-                        <p class="text-xs text-indigo-600 dark:text-indigo-400 font-medium">Desarrollo y Psicología Adulta</p>
+                        <h1 class="font-bold text-base sm:text-lg leading-tight tracking-tight text-slate-900 dark:text-white">Adultez Media</h1>
+                        <p class="text-[10px] sm:text-xs text-indigo-600 dark:text-indigo-400 font-medium">Desarrollo y Psicología Adulta</p>
                     </div>
                 </div>
                 
-                <div class="flex items-center space-x-3">
+                <div class="flex items-center space-x-2">
                     <!-- Botón para alternar modo oscuro -->
                     <button id="themeToggleBtn" onclick="toggleTheme()" class="p-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-300 transition-colors" title="Alternar tema">
-                        <svg id="themeIconSun" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <svg id="themeIconSun" xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 sm:h-5 sm:w-5 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m12.728 0l-.707-.707M6.343 6.343l-.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z" />
                         </svg>
-                        <svg id="themeIconMoon" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <svg id="themeIconMoon" xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 sm:h-5 sm:w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
                         </svg>
                     </button>
                     <!-- Temporizador visual -->
-                    <div id="timerContainer" class="hidden flex items-center space-x-2 bg-slate-100 dark:bg-slate-800 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-rose-500 animate-pulse" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <div id="timerContainer" class="hidden flex items-center space-x-1.5 bg-slate-100 dark:bg-slate-800 px-2 sm:px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5 text-rose-500 animate-pulse" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
                         </svg>
-                        <span id="timerDisplay" class="font-mono font-semibold text-slate-700 dark:text-slate-300 text-sm">00:00</span>
+                        <span id="timerDisplay" class="font-mono font-semibold text-slate-700 dark:text-slate-300 text-xs sm:text-sm">00:00</span>
                     </div>
                 </div>
             </div>
         </header>
 
-        <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col justify-center">
+        <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-8 flex flex-col justify-center">
             
             <!-- VISTA 1: Bienvenida e Introducción -->
-            <section id="viewWelcome" class="block bg-white dark:bg-slate-800 rounded-3xl p-6 sm:p-10 shadow-xl border border-slate-100 dark:border-slate-700 max-w-3xl mx-auto w-full transition-transform">
-                <div class="text-center mb-8">
-                    <span class="px-3 py-1 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-600 dark:bg-indigo-900/30 dark:text-indigo-400">Examen Completo de Preparación</span>
-                    <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 dark:text-white mt-3">Adultez Media y Desarrollo</h2>
-                    <p class="text-slate-500 dark:text-slate-400 mt-2 text-sm sm:text-base">Mide y consolida tus conocimientos teóricos sobre cambios físicos, cognitivos, morales, emocionales y psicosociales en el ciclo vital de la adultez madura.</p>
+            <section id="viewWelcome" class="block bg-white dark:bg-slate-800 rounded-3xl p-5 sm:p-10 shadow-xl border border-slate-100 dark:border-slate-700 max-w-3xl mx-auto w-full transition-transform">
+                <div class="text-center mb-6 sm:mb-8">
+                    <span class="px-3 py-1 rounded-full text-[10px] sm:text-xs font-semibold bg-indigo-50 text-indigo-600 dark:bg-indigo-900/30 dark:text-indigo-400">Examen Completo de Preparación</span>
+                    <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 dark:text-white mt-3 leading-tight">Adultez Media y Desarrollo</h2>
+                    <p class="text-slate-500 dark:text-slate-400 mt-2 text-xs sm:text-base">Mide y consolida tus conocimientos teóricos sobre cambios físicos, cognitivos, morales, emocionales y psicosociales en el ciclo vital de la adultez madura.</p>
                 </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6 sm:mb-8">
                     <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-700">
-                        <h3 class="font-bold text-slate-800 dark:text-slate-200 text-sm flex items-center gap-2">
+                        <h3 class="font-bold text-slate-800 dark:text-slate-200 text-xs sm:text-sm flex items-center gap-2">
                             <span class="w-2 h-2 rounded-full bg-indigo-600"></span> Temas Evaluados
                         </h3>
-                        <ul class="text-xs text-slate-600 dark:text-slate-400 mt-2 space-y-1.5 list-disc list-inside">
+                        <ul class="text-[11px] sm:text-xs text-slate-600 dark:text-slate-400 mt-2 space-y-1.5 list-disc list-inside">
                             <li>Fisiología de la adultez (Presbicia, Menopausia...)</li>
                             <li>Modelos cognitivos (Pensamiento Posformal, Reflexivo)</li>
                             <li>Etapas del ciclo vital de Schaie</li>
@@ -110,10 +114,10 @@
                         </ul>
                     </div>
                     <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-700">
-                        <h3 class="font-bold text-slate-800 dark:text-slate-200 text-sm flex items-center gap-2">
+                        <h3 class="font-bold text-slate-800 dark:text-slate-200 text-xs sm:text-sm flex items-center gap-2">
                             <span class="w-2 h-2 rounded-full bg-indigo-600"></span> Estructura del Examen
                         </h3>
-                        <ul class="text-xs text-slate-600 dark:text-slate-400 mt-2 space-y-1.5 list-disc list-inside">
+                        <ul class="text-[11px] sm:text-xs text-slate-600 dark:text-slate-400 mt-2 space-y-1.5 list-disc list-inside">
                             <li><strong>30 preguntas</strong> de opción múltiple de nivel académico.</li>
                             <li>Reporte de analíticas avanzadas por categoría.</li>
                             <li>Marcado de reactivos especiales para revisar al final.</li>
@@ -122,42 +126,42 @@
                     </div>
                 </div>
 
-                <div class="mb-8 border-t border-slate-100 dark:border-slate-700 pt-6">
-                    <h4 class="font-bold text-slate-900 dark:text-white mb-4 text-center text-sm uppercase tracking-wider">Selecciona tu Modalidad de Estudio:</h4>
+                <div class="mb-6 sm:mb-8 border-t border-slate-100 dark:border-slate-700 pt-5 sm:pt-6">
+                    <h4 class="font-bold text-slate-900 dark:text-white mb-4 text-center text-xs sm:text-sm uppercase tracking-wider">Selecciona tu Modalidad de Estudio:</h4>
                     
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <!-- Modo Práctica -->
-                        <label class="relative flex flex-col p-4 rounded-2xl border-2 border-indigo-500 bg-indigo-50/30 dark:bg-indigo-950/20 cursor-pointer select-none transition-all hover:shadow-md" id="modePracticeLabel">
+                        <label class="relative flex flex-col p-4 rounded-2xl border-2 border-indigo-500 bg-indigo-50/30 dark:bg-indigo-950/20 cursor-pointer select-none transition-all hover:shadow-md active:scale-[0.98]" id="modePracticeLabel">
                             <input type="radio" name="examMode" value="practice" checked class="sr-only" onchange="changeModeUI('practice')">
                             <span class="flex items-center justify-between mb-2">
-                                <span class="font-bold text-slate-900 dark:text-white">Modo Práctica</span>
+                                <span class="font-bold text-slate-900 dark:text-white text-sm sm:text-base">Modo Práctica</span>
                                 <span class="bg-indigo-600 text-white p-1 rounded-full text-xs">
                                     <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" viewBox="0 0 20 20" fill="currentColor">
                                         <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
                                     </svg>
                                 </span>
                             </span>
-                            <span class="text-xs text-slate-500 dark:text-slate-400">Verifica tus respuestas al avanzar. Al presionar 'Siguiente' se evalúa el reactivo con retroalimentación pedagógica explicativa. Ideal para estudiar.</span>
+                            <span class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400">Verifica tus respuestas al avanzar. Al presionar 'Siguiente' se evalúa el reactivo con retroalimentación pedagógica explicativa. Ideal para estudiar.</span>
                         </label>
 
                         <!-- Modo Simulado -->
-                        <label class="relative flex flex-col p-4 rounded-2xl border-2 border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 cursor-pointer select-none transition-all hover:shadow-md" id="modeExamLabel">
+                        <label class="relative flex flex-col p-4 rounded-2xl border-2 border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 cursor-pointer select-none transition-all hover:shadow-md active:scale-[0.98]" id="modeExamLabel">
                             <input type="radio" name="examMode" value="simulation" class="sr-only" onchange="changeModeUI('simulation')">
                             <span class="flex items-center justify-between mb-2">
-                                <span class="font-bold text-slate-900 dark:text-white">Modo Simulación</span>
+                                <span class="font-bold text-slate-900 dark:text-white text-sm sm:text-base">Modo Simulación</span>
                                 <span class="border border-slate-300 dark:border-slate-600 w-5 h-5 rounded-full block"></span>
                             </span>
-                            <span class="text-xs text-slate-500 dark:text-slate-400">Prueba real contra reloj (45 minutos). Las respuestas y la retroalimentación se revelan únicamente al finalizar la prueba completa.</span>
+                            <span class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400">Prueba real contra reloj (45 minutos). Las respuestas y la retroalimentación se revelan únicamente al finalizar la prueba completa.</span>
                         </label>
                     </div>
                 </div>
 
                 <!-- Botones de Acción Inicial -->
                 <div class="flex flex-col sm:flex-row gap-3 justify-center items-center">
-                    <button onclick="startExam(false)" class="w-full sm:w-auto px-8 py-3.5 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-xl shadow-lg shadow-indigo-500/25 transform active:scale-95 transition-all text-center">
+                    <button onclick="startExam(false)" class="w-full sm:w-auto px-8 py-3.5 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-xl shadow-lg shadow-indigo-500/25 transform active:scale-95 transition-all text-center text-sm sm:text-base">
                         Comenzar desde cero
                     </button>
-                    <button id="resumeBtn" onclick="startExam(true)" class="hidden w-full sm:w-auto px-6 py-3.5 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold rounded-xl shadow-lg shadow-emerald-500/25 transform active:scale-95 transition-all text-center flex items-center justify-center gap-2">
+                    <button id="resumeBtn" onclick="startExam(true)" class="hidden w-full sm:w-auto px-6 py-3.5 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold rounded-xl shadow-lg shadow-emerald-500/25 transform active:scale-95 transition-all text-center flex items-center justify-center gap-2 text-sm sm:text-base">
                         <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 1121.21 3v5H16M9 11l3 3L22 4" />
                         </svg>
@@ -167,22 +171,22 @@
             </section>
 
             <!-- VISTA 2: El Examen Activo -->
-            <section id="viewQuiz" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6 w-full max-w-7xl mx-auto items-start">
+            <section id="viewQuiz" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 w-full max-w-7xl mx-auto items-start">
                 
                 <!-- Columna Izquierda: Tarjeta de la Pregunta Actual (8/12 col) -->
                 <div class="lg:col-span-8 space-y-4">
                     
                     <!-- Barra de Progreso Superior -->
                     <div class="bg-white dark:bg-slate-800 p-4 rounded-2xl border border-slate-100 dark:border-slate-700 shadow-sm flex flex-col space-y-3">
-                        <div class="flex items-center justify-between">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                             <div class="flex items-center space-x-2">
-                                <span class="text-xs font-bold bg-indigo-100 text-indigo-700 dark:bg-indigo-900/40 dark:text-indigo-300 px-2.5 py-1 rounded-md" id="categoryBadge">
+                                <span class="text-[10px] sm:text-xs font-bold bg-indigo-100 text-indigo-700 dark:bg-indigo-900/40 dark:text-indigo-300 px-2.5 py-1 rounded-md" id="categoryBadge">
                                     Categoría
                                 </span>
                             </div>
-                            <div class="flex items-center space-x-3 text-xs font-semibold text-slate-500 dark:text-slate-400">
+                            <div class="flex items-center justify-between sm:justify-end space-x-3 text-[11px] font-semibold text-slate-500 dark:text-slate-400">
                                 <span id="progressText">Pregunta 1 de 30</span>
-                                <span class="text-slate-300 dark:text-slate-600">|</span>
+                                <span class="text-slate-300 dark:text-slate-600 hidden sm:inline">|</span>
                                 <span id="answeredCounter">0 / 30 Respondidas</span>
                             </div>
                         </div>
@@ -192,60 +196,60 @@
                     </div>
 
                     <!-- Caja Principal de la Pregunta -->
-                    <div class="bg-white dark:bg-slate-800 rounded-3xl p-6 sm:p-8 border border-slate-100 dark:border-slate-700 shadow-md relative overflow-hidden">
+                    <div class="bg-white dark:bg-slate-800 rounded-2xl sm:rounded-3xl p-5 sm:p-8 border border-slate-100 dark:border-slate-700 shadow-md relative overflow-hidden">
                         
                         <!-- Marcador de Bandera -->
                         <button id="flagBtn" onclick="toggleFlag()" class="absolute top-4 right-4 p-2 rounded-lg text-slate-300 dark:text-slate-600 hover:bg-slate-50 dark:hover:bg-slate-700/50 transition-colors" title="Marcar para revisar luego">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5.5 w-5.5 sm:h-6 sm:w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
                             </svg>
                         </button>
 
-                        <div class="mb-6">
-                            <span class="text-sm font-bold text-indigo-600 dark:text-indigo-400 block mb-1">Reactivo N° <span id="questionNumber">01</span></span>
-                            <h3 id="questionText" class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white leading-relaxed">
+                        <div class="mb-5 pr-8">
+                            <span class="text-xs sm:text-sm font-bold text-indigo-600 dark:text-indigo-400 block mb-1">Reactivo N° <span id="questionNumber">01</span></span>
+                            <h3 id="questionText" class="text-base sm:text-lg lg:text-xl font-bold text-slate-900 dark:text-white leading-relaxed">
                                 Cargando pregunta...
                             </h3>
                         </div>
 
                         <!-- Opciones de Respuesta -->
-                        <div id="optionsContainer" class="space-y-3.5">
+                        <div id="optionsContainer" class="space-y-3">
                             <!-- Inyectadas por JS -->
                         </div>
 
                         <!-- Panel de Retroalimentación de Práctica -->
                         <div id="feedbackContainer" class="hidden mt-6 p-4 rounded-2xl border transition-all animate-fade-in">
                             <div class="flex items-start gap-3">
-                                <div id="feedbackIconContainer" class="p-1.5 rounded-full mt-0.5">
+                                <div id="feedbackIconContainer" class="p-1.5 rounded-full mt-0.5 shrink-0">
                                     <!-- Icono correcto/incorrecto -->
                                 </div>
-                                <div class="flex-grow">
-                                    <h4 id="feedbackTitle" class="font-bold text-sm">Correcto / Incorrecto</h4>
-                                    <p id="feedbackText" class="text-xs mt-1 text-slate-600 dark:text-slate-400 leading-relaxed">Explicación conceptual de la pregunta aquí.</p>
+                                <div class="flex-grow min-w-0">
+                                    <h4 id="feedbackTitle" class="font-bold text-xs sm:text-sm">Correcto / Incorrecto</h4>
+                                    <p id="feedbackText" class="text-[11px] sm:text-xs mt-1 text-slate-600 dark:text-slate-400 leading-relaxed">Explicación conceptual de la pregunta aquí.</p>
                                 </div>
                             </div>
                         </div>
                     </div>
 
                     <!-- Botonera de Control de Navegación -->
-                    <div class="flex items-center justify-between gap-3">
-                        <button id="prevBtn" onclick="prevQuestion()" class="px-5 py-3 bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 dark:bg-slate-800 dark:hover:bg-slate-700 dark:border-slate-700 dark:text-slate-200 font-semibold rounded-xl shadow-sm transition-all flex items-center justify-center gap-1.5 text-sm">
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-2">
+                        <button id="prevBtn" onclick="prevQuestion()" class="px-5 py-3.5 bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 dark:bg-slate-800 dark:hover:bg-slate-700 dark:border-slate-700 dark:text-slate-200 font-semibold rounded-xl shadow-sm transition-all flex items-center justify-center gap-1.5 text-sm active:scale-95">
                             <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
                             </svg>
                             Anterior
                         </button>
                         
-                        <div class="flex gap-2">
+                        <div class="flex gap-2 w-full sm:w-auto">
                             <!-- Reiniciar -->
-                            <button onclick="openResetModal()" class="px-4 py-3 bg-slate-100 hover:bg-slate-200 text-slate-600 dark:bg-slate-850 dark:hover:bg-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 font-semibold rounded-xl text-sm transition-all flex items-center gap-1.5" title="Reiniciar examen">
+                            <button onclick="openResetModal()" class="px-4 py-3.5 bg-slate-100 hover:bg-slate-200 text-slate-600 dark:bg-slate-850 dark:hover:bg-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 font-semibold rounded-xl text-sm transition-all flex items-center justify-center gap-1.5 active:scale-95 shrink-0" title="Reiniciar examen">
                                 <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
                                 </svg>
                             </button>
                             
                             <!-- BOTÓN FINALIZAR SIEMPRE HABILITADO -->
-                            <button id="alwaysFinishBtn" onclick="confirmSubmit()" class="px-5 py-3 bg-rose-600 hover:bg-rose-700 text-white font-semibold rounded-xl shadow-md shadow-rose-500/10 transition-all flex items-center justify-center gap-1.5 text-sm" title="Finalizar Examen Ahora">
+                            <button id="alwaysFinishBtn" onclick="confirmSubmit()" class="flex-1 sm:flex-none px-5 py-3.5 bg-rose-600 hover:bg-rose-700 text-white font-semibold rounded-xl shadow-md shadow-rose-500/10 transition-all flex items-center justify-center gap-1.5 text-sm active:scale-95" title="Finalizar Examen Ahora">
                                 <span>Finalizar</span>
                                 <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
@@ -253,7 +257,7 @@
                             </button>
 
                             <!-- Siguiente / Validar -->
-                            <button id="nextBtn" onclick="handleNext()" class="px-6 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-xl shadow-md shadow-indigo-500/10 transition-all flex items-center justify-center gap-1.5 text-sm">
+                            <button id="nextBtn" onclick="handleNext()" class="flex-1 sm:flex-none px-6 py-3.5 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-xl shadow-md shadow-indigo-500/10 transition-all flex items-center justify-center gap-1.5 text-sm active:scale-95">
                                 Siguiente
                                 <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
@@ -263,84 +267,97 @@
                     </div>
                 </div>
 
-                <!-- Columna Derecha: Mapa de Progreso (4/12 col) -->
-                <div class="lg:col-span-4 bg-white dark:bg-slate-800 p-6 rounded-3xl border border-slate-100 dark:border-slate-700 shadow-md sticky top-24">
-                    <h4 class="font-bold text-slate-800 dark:text-white text-sm mb-4 flex items-center gap-2">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-indigo-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
-                        </svg>
-                        Navegador de Preguntas
-                    </h4>
+                <!-- Columna Derecha: Mapa de Progreso (Plegable en móvil, Fijo en desktop) -->
+                <div class="lg:col-span-4 bg-white dark:bg-slate-800 p-4 sm:p-6 rounded-2xl sm:rounded-3xl border border-slate-100 dark:border-slate-700 shadow-md lg:sticky lg:top-24 overflow-hidden">
                     
-                    <div class="grid grid-cols-5 gap-2" id="navigationGrid">
-                        <!-- Inyectado mediante JS -->
-                    </div>
+                    <!-- Encabezado del Navegador (Botón expandible en móviles) -->
+                    <button onclick="toggleMobileNavGrid()" class="w-full flex items-center justify-between lg:cursor-default focus:outline-none" id="mobileGridToggleHeader">
+                        <h4 class="font-bold text-slate-800 dark:text-white text-sm flex items-center gap-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-indigo-600 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+                            </svg>
+                            <span>Navegador de Preguntas</span>
+                        </h4>
+                        <!-- Flecha indicadora (solo móvil) -->
+                        <div class="lg:hidden text-slate-400">
+                            <svg id="mobileGridArrow" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 transform transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                            </svg>
+                        </div>
+                    </button>
+                    
+                    <!-- Contenedor de la Grilla (Oculto por defecto en móvil a menos que se abra, siempre visible en LG) -->
+                    <div id="mobileGridContainer" class="hidden lg:block mt-4 transition-all">
+                        <div class="grid grid-cols-6 sm:grid-cols-10 lg:grid-cols-5 gap-2" id="navigationGrid">
+                            <!-- Inyectado mediante JS -->
+                        </div>
 
-                    <!-- Acotaciones de colores -->
-                    <div class="mt-6 pt-5 border-t border-slate-100 dark:border-slate-700 grid grid-cols-2 gap-y-2 gap-x-4 text-[11px] font-medium text-slate-500 dark:text-slate-400">
-                        <div class="flex items-center gap-2">
-                            <span class="w-3 h-3 rounded-md bg-indigo-600"></span> Respondido
-                        </div>
-                        <div class="flex items-center gap-2">
-                            <span class="w-3 h-3 rounded-md border-2 border-indigo-600 dark:border-indigo-400 bg-white dark:bg-slate-800"></span> Actual
-                        </div>
-                        <div class="flex items-center gap-2">
-                            <span class="w-3 h-3 rounded-md bg-amber-500"></span> Marcada/Bandera
-                        </div>
-                        <div class="flex items-center gap-2">
-                            <span class="w-3 h-3 rounded-md bg-slate-200 dark:bg-slate-700"></span> Sin responder
+                        <!-- Acotaciones de colores -->
+                        <div class="mt-5 pt-4 border-t border-slate-100 dark:border-slate-700 grid grid-cols-2 gap-y-2 gap-x-4 text-[10px] sm:text-[11px] font-medium text-slate-500 dark:text-slate-400">
+                            <div class="flex items-center gap-1.5">
+                                <span class="w-2.5 h-2.5 rounded-md bg-indigo-600 shrink-0"></span> Respondido
+                            </div>
+                            <div class="flex items-center gap-1.5">
+                                <span class="w-2.5 h-2.5 rounded-md border-2 border-indigo-600 dark:border-indigo-400 bg-white dark:bg-slate-800 shrink-0"></span> Actual
+                            </div>
+                            <div class="flex items-center gap-1.5">
+                                <span class="w-2.5 h-2.5 rounded-md bg-amber-500 shrink-0"></span> Marcada
+                            </div>
+                            <div class="flex items-center gap-1.5">
+                                <span class="w-2.5 h-2.5 rounded-md bg-slate-200 dark:bg-slate-700 shrink-0"></span> Sin responder
+                            </div>
                         </div>
                     </div>
                 </div>
             </section>
 
             <!-- VISTA 3: Tablero de Resultados (Report Card) -->
-            <section id="viewResults" class="hidden max-w-5xl mx-auto w-full space-y-8 animate-fade-in">
+            <section id="viewResults" class="hidden max-w-5xl mx-auto w-full space-y-6 sm:space-y-8 animate-fade-in">
                 
                 <!-- Tarjeta Principal de Calificación -->
-                <div class="bg-gradient-to-br from-indigo-900 via-indigo-850 to-indigo-950 text-white rounded-3xl p-6 sm:p-10 shadow-2xl relative overflow-hidden">
+                <div class="bg-gradient-to-br from-indigo-900 via-indigo-850 to-indigo-950 text-white rounded-3xl p-5 sm:p-10 shadow-2xl relative overflow-hidden">
                     <canvas id="confettiCanvas" class="absolute inset-0 pointer-events-none w-full h-full"></canvas>
                     
-                    <div class="relative z-10 flex flex-col md:flex-row justify-between items-center gap-8">
+                    <div class="relative z-10 flex flex-col md:flex-row justify-between items-center gap-6 sm:gap-8">
                         <div class="text-center md:text-left space-y-2">
-                            <span class="bg-indigo-500/30 text-indigo-200 px-3.5 py-1.5 rounded-full text-xs font-bold tracking-wider uppercase border border-indigo-400/20">Resultado Final</span>
-                            <h2 id="resultTitle" class="text-3xl sm:text-4xl font-extrabold tracking-tight mt-2">¡Excelente desempeño!</h2>
-                            <p id="resultSubtext" class="text-indigo-200 text-sm max-w-md">Tienes un entendimiento muy sólido de los paradigmas cognitivos e intelectuales de la Adultez Media.</p>
+                            <span class="bg-indigo-500/30 text-indigo-200 px-3.5 py-1.5 rounded-full text-[10px] sm:text-xs font-bold tracking-wider uppercase border border-indigo-400/20 inline-block">Resultado Final</span>
+                            <h2 id="resultTitle" class="text-2xl sm:text-4xl font-extrabold tracking-tight mt-2 leading-tight">¡Excelente desempeño!</h2>
+                            <p id="resultSubtext" class="text-indigo-200 text-xs sm:text-sm max-w-md">Tienes un entendimiento muy sólido de los paradigmas cognitivos e intelectuales de la Adultez Media.</p>
                         </div>
 
                         <!-- Calificación Numérica Circular -->
-                        <div class="relative flex items-center justify-center flex-shrink-0">
-                            <div class="w-36 h-36 rounded-full bg-white/10 flex flex-col items-center justify-center border-4 border-indigo-400/40 shadow-inner">
-                                <span id="scorePercentage" class="text-4xl font-extrabold text-white">93%</span>
-                                <span id="scoreFraction" class="text-xs font-semibold text-indigo-200 mt-1">28 de 30</span>
+                        <div class="relative flex items-center justify-center shrink-0">
+                            <div class="w-28 h-28 sm:w-36 sm:h-36 rounded-full bg-white/10 flex flex-col items-center justify-center border-4 border-indigo-400/40 shadow-inner">
+                                <span id="scorePercentage" class="text-3xl sm:text-4xl font-extrabold text-white">93%</span>
+                                <span id="scoreFraction" class="text-[10px] sm:text-xs font-semibold text-indigo-200 mt-1">28 de 30</span>
                             </div>
                         </div>
                     </div>
 
                     <!-- Métricas Secundarias -->
-                    <div class="relative z-10 grid grid-cols-2 sm:grid-cols-4 gap-4 mt-8 pt-8 border-t border-white/10 text-center">
+                    <div class="relative z-10 grid grid-cols-2 sm:grid-cols-4 gap-4 mt-6 sm:mt-8 pt-6 sm:pt-8 border-t border-white/10 text-center">
                         <div>
-                            <span class="block text-xs text-indigo-200">Tiempo Usado</span>
-                            <span id="statTime" class="font-bold text-lg sm:text-xl">14:25 min</span>
+                            <span class="block text-[10px] sm:text-xs text-indigo-200">Tiempo Usado</span>
+                            <span id="statTime" class="font-bold text-sm sm:text-lg">14:25 min</span>
                         </div>
                         <div>
-                            <span class="block text-xs text-indigo-200">Modo de Examen</span>
-                            <span id="statMode" class="font-bold text-lg sm:text-xl capitalize">Práctica</span>
+                            <span class="block text-[10px] sm:text-xs text-indigo-200">Modo de Examen</span>
+                            <span id="statMode" class="font-bold text-sm sm:text-lg capitalize">Práctica</span>
                         </div>
                         <div>
-                            <span class="block text-xs text-indigo-200">Más Acertado</span>
-                            <span id="statBestCategory" class="font-bold text-xs sm:text-sm block truncate px-2 mt-1">Fisiología</span>
+                            <span class="block text-[10px] sm:text-xs text-indigo-200">Más Acertado</span>
+                            <span id="statBestCategory" class="font-bold text-[10px] sm:text-xs block truncate px-2 mt-1">Fisiología</span>
                         </div>
                         <div>
-                            <span class="block text-xs text-indigo-200">Estatus</span>
-                            <span id="statStatus" class="font-bold text-lg sm:text-xl text-emerald-300">Aprobado</span>
+                            <span class="block text-[10px] sm:text-xs text-indigo-200">Estatus</span>
+                            <span id="statStatus" class="font-bold text-sm sm:text-lg text-emerald-300">Aprobado</span>
                         </div>
                     </div>
 
                     <!-- BOTÓN PRINCIPAL PARA VER LISTA DE PREGUNTAS A ESTUDIAR DE NUEVO -->
-                    <div class="relative z-10 flex justify-center mt-8 pt-6 border-t border-white/10">
-                        <button onclick="openStudyGuideModal()" class="w-full sm:w-auto px-6 py-3.5 bg-amber-500 hover:bg-amber-600 text-slate-900 font-bold rounded-2xl shadow-xl shadow-amber-500/20 transform active:scale-95 transition-all text-center flex items-center justify-center gap-2.5 text-sm tracking-wide">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-slate-900" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <div class="relative z-10 flex justify-center mt-6 sm:mt-8 pt-5 sm:pt-6 border-t border-white/10">
+                        <button onclick="openStudyGuideModal()" class="w-full sm:w-auto px-5 sm:px-6 py-3.5 bg-amber-500 hover:bg-amber-600 text-slate-900 font-bold rounded-2xl shadow-xl shadow-amber-500/20 transform active:scale-95 transition-all text-center flex items-center justify-center gap-2 text-xs sm:text-sm tracking-wide">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 sm:h-5 sm:w-5 text-slate-900 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
                             </svg>
                             <span>Ver Preguntas que debes Estudiar de Nuevo</span>
@@ -349,27 +366,29 @@
                 </div>
 
                 <!-- Desglose Estadístico por Temas -->
-                <div class="bg-white dark:bg-slate-800 rounded-3xl p-6 border border-slate-100 dark:border-slate-700 shadow-md">
-                    <h3 class="font-bold text-slate-900 dark:text-white mb-6 text-base sm:text-lg">Analíticas de Desempeño por Categoría</h3>
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="categoryStatsContainer">
+                <div class="bg-white dark:bg-slate-800 rounded-2xl sm:rounded-3xl p-5 sm:p-6 border border-slate-100 dark:border-slate-700 shadow-md">
+                    <h3 class="font-bold text-slate-900 dark:text-white mb-5 text-sm sm:text-base">Analíticas de Desempeño por Categoría</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6" id="categoryStatsContainer">
                         <!-- Inyectado dinámicamente -->
                     </div>
                 </div>
 
                 <!-- Historial y Revisión de Respuestas -->
                 <div class="space-y-4">
-                    <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                         <div>
-                            <h3 class="font-bold text-slate-900 dark:text-white text-lg sm:text-xl">Revisión Completa de Reactivos</h3>
-                            <p class="text-xs text-slate-500 dark:text-slate-400">Analiza cada pregunta en detalle para consolidar las nociones en las que fallaste.</p>
+                            <h3 class="font-bold text-slate-900 dark:text-white text-base sm:text-lg">Revisión Completa de Reactivos</h3>
+                            <p class="text-[11px] text-slate-500 dark:text-slate-400">Analiza cada pregunta en detalle para consolidar las nociones en las que fallaste.</p>
                         </div>
                         
-                        <!-- Filtros del Historial -->
-                        <div class="flex flex-wrap gap-1.5 bg-slate-100 dark:bg-slate-800 p-1 rounded-xl">
-                            <button onclick="filterReview('all')" id="filterBtn-all" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-700 shadow-sm text-slate-800 dark:text-white">Todas</button>
-                            <button onclick="filterReview('correct')" id="filterBtn-correct" class="px-3 py-1.5 rounded-lg text-xs font-semibold hover:bg-white dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300">Correctas</button>
-                            <button onclick="filterReview('incorrect')" id="filterBtn-incorrect" class="px-3 py-1.5 rounded-lg text-xs font-semibold hover:bg-white dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300">Incorrectas</button>
-                            <button onclick="filterReview('flagged')" id="filterBtn-flagged" class="px-3 py-1.5 rounded-lg text-xs font-semibold hover:bg-white dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300">Marcadas</button>
+                        <!-- Filtros del Historial (Scroll horizontal en móviles pequeños) -->
+                        <div class="overflow-x-auto w-full sm:w-auto -mx-4 px-4 sm:mx-0 sm:px-0">
+                            <div class="flex gap-1 bg-slate-100 dark:bg-slate-800 p-1 rounded-xl min-w-[280px]">
+                                <button onclick="filterReview('all')" id="filterBtn-all" class="flex-1 sm:flex-none px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold bg-white dark:bg-slate-700 shadow-sm text-slate-800 dark:text-white">Todas</button>
+                                <button onclick="filterReview('correct')" id="filterBtn-correct" class="flex-1 sm:flex-none px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold hover:bg-white dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300">Correctas</button>
+                                <button onclick="filterReview('incorrect')" id="filterBtn-incorrect" class="flex-1 sm:flex-none px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold hover:bg-white dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300">Incorrectas</button>
+                                <button onclick="filterReview('flagged')" id="filterBtn-flagged" class="flex-1 sm:flex-none px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold hover:bg-white dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300">Marcadas</button>
+                            </div>
                         </div>
                     </div>
 
@@ -380,8 +399,8 @@
                 </div>
 
                 <!-- Botón de Reinicio -->
-                <div class="flex justify-center gap-4">
-                    <button onclick="resetExamState()" class="px-8 py-3.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl shadow-lg transition-all transform active:scale-95 flex items-center gap-2">
+                <div class="flex justify-center gap-4 pt-4">
+                    <button onclick="resetExamState()" class="px-8 py-3.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl shadow-lg transition-all transform active:scale-95 flex items-center gap-2 text-sm sm:text-base">
                         <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 1121.21 3v5H16M9 11l3 3L22 4" />
                         </svg>
@@ -392,32 +411,32 @@
         </main>
 
         <!-- Footer -->
-        <footer class="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 py-6 mt-12 transition-colors">
+        <footer class="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 py-6 mt-12 transition-colors shrink-0">
             <div class="max-w-7xl mx-auto px-4 text-center">
-                <p class="text-xs text-slate-400">Examen interactivo interactivo sobre el Desarrollo en la Adultez Media • Creado con fines de repaso y estudio pedagógico.</p>
+                <p class="text-[10px] sm:text-xs text-slate-400 leading-relaxed">Examen interactivo interactivo sobre el Desarrollo en la Adultez Media • Creado con fines de repaso y estudio pedagógico.</p>
             </div>
         </footer>
     </div>
 
-    <!-- MODALES / DIÁLOGOS (Reemplazo de alert/confirm) -->
+    <!-- MODALES / DIÁLOGOS (Reemplazo de alert/confirm con Scroll Interno) -->
     
     <!-- Modal 1: Advertencia de Envío Prematuro -->
     <div id="submitModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm hidden animate-fade-in">
-        <div class="bg-white dark:bg-slate-800 rounded-3xl p-6 max-w-md w-full border border-slate-100 dark:border-slate-700 shadow-2xl">
+        <div class="bg-white dark:bg-slate-800 rounded-3xl p-5 sm:p-6 max-w-md w-full border border-slate-100 dark:border-slate-700 shadow-2xl max-h-[90vh] overflow-y-auto custom-scrollbar">
             <div class="flex items-center space-x-3 text-amber-500 mb-4">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
                 </svg>
-                <h3 class="font-bold text-lg text-slate-900 dark:text-white">¿Finalizar el Examen?</h3>
+                <h3 class="font-bold text-base sm:text-lg text-slate-900 dark:text-white">¿Finalizar el Examen?</h3>
             </div>
-            <p id="submitModalWarningText" class="text-sm text-slate-600 dark:text-slate-400 mb-6">
+            <p id="submitModalWarningText" class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mb-6 leading-relaxed">
                 Aún te quedan preguntas sin responder. Si terminas ahora, se evaluará solo lo que has contestado. ¿Deseas proceder?
             </p>
             <div class="flex space-x-3 justify-end">
-                <button onclick="closeSubmitModal()" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 dark:bg-slate-700 dark:hover:bg-slate-600 dark:text-slate-200 rounded-xl text-sm font-semibold transition-all">
+                <button onclick="closeSubmitModal()" class="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 dark:bg-slate-700 dark:hover:bg-slate-600 dark:text-slate-200 rounded-xl text-xs sm:text-sm font-semibold transition-all">
                     Volver al Examen
                 </button>
-                <button onclick="submitExam()" class="px-5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-sm font-semibold shadow-md transition-all">
+                <button onclick="submitExam()" class="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs sm:text-sm font-semibold shadow-md transition-all">
                     Sí, Finalizar
                 </button>
             </div>
@@ -426,21 +445,21 @@
 
     <!-- Modal 2: Diálogo de Reinicio -->
     <div id="resetModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm hidden animate-fade-in">
-        <div class="bg-white dark:bg-slate-800 rounded-3xl p-6 max-w-md w-full border border-slate-100 dark:border-slate-700 shadow-2xl">
+        <div class="bg-white dark:bg-slate-800 rounded-3xl p-5 sm:p-6 max-w-md w-full border border-slate-100 dark:border-slate-700 shadow-2xl max-h-[90vh] overflow-y-auto custom-scrollbar">
             <div class="flex items-center space-x-3 text-rose-500 mb-4">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
                 </svg>
-                <h3 class="font-bold text-lg text-slate-900 dark:text-white">¿Reiniciar de todas formas?</h3>
+                <h3 class="font-bold text-base sm:text-lg text-slate-900 dark:text-white">¿Reiniciar de todas formas?</h3>
             </div>
-            <p class="text-sm text-slate-600 dark:text-slate-400 mb-6">
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mb-6 leading-relaxed">
                 Esta acción borrará todas tus respuestas guardadas en este intento de examen y te redirigirá a la pantalla de bienvenida.
             </p>
             <div class="flex space-x-3 justify-end">
-                <button onclick="closeResetModal()" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 dark:bg-slate-700 dark:hover:bg-slate-600 dark:text-slate-200 rounded-xl text-sm font-semibold transition-all">
+                <button onclick="closeResetModal()" class="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 dark:bg-slate-700 dark:hover:bg-slate-600 dark:text-slate-200 rounded-xl text-xs sm:text-sm font-semibold transition-all">
                     Cancelar
                 </button>
-                <button onclick="resetExamState()" class="px-5 py-2 bg-rose-600 hover:bg-rose-700 text-white rounded-xl text-sm font-semibold shadow-md transition-all">
+                <button onclick="resetExamState()" class="px-5 py-2.5 bg-rose-600 hover:bg-rose-700 text-white rounded-xl text-xs sm:text-sm font-semibold shadow-md transition-all">
                     Reiniciar
                 </button>
             </div>
@@ -448,14 +467,14 @@
     </div>
 
     <!-- Modal 3: Guía Personalizada de Estudio (Preguntas para volver a estudiar) -->
-    <div id="studyGuideModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm hidden animate-fade-in">
-        <div class="bg-white dark:bg-slate-800 rounded-3xl p-6 max-w-3xl w-full max-h-[85vh] overflow-hidden flex flex-col border border-slate-100 dark:border-slate-700 shadow-2xl">
-            <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-700 pb-4 mb-4">
+    <div id="studyGuideModal" class="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-900/60 backdrop-blur-sm hidden animate-fade-in">
+        <div class="bg-white dark:bg-slate-800 rounded-3xl p-4 sm:p-6 max-w-3xl w-full max-h-[85vh] overflow-hidden flex flex-col border border-slate-100 dark:border-slate-700 shadow-2xl">
+            <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-700 pb-3 mb-3">
                 <div class="flex items-center space-x-3 text-amber-500">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5.5 w-5.5 sm:h-6 sm:w-6 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
                     </svg>
-                    <h3 class="font-bold text-lg text-slate-900 dark:text-white">Plan de Repaso: Preguntas a Estudiar de Nuevo</h3>
+                    <h3 class="font-bold text-base sm:text-lg text-slate-900 dark:text-white">Plan de Repaso: Preguntas a Estudiar</h3>
                 </div>
                 <button onclick="closeStudyGuideModal()" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -464,17 +483,17 @@
                 </button>
             </div>
             
-            <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">
+            <p class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 mb-3 leading-relaxed">
                 Hemos recopilado las preguntas que contestaste de manera incorrecta o dejaste vacías. Úsalas junto con sus fundamentos científicos para consolidar tu aprendizaje teórico.
             </p>
             
             <!-- Contenedor dinámico de lista -->
-            <div id="studyGuideList" class="flex-grow overflow-y-auto space-y-4 pr-1 custom-scrollbar">
+            <div id="studyGuideList" class="flex-grow overflow-y-auto space-y-3.5 pr-1 custom-scrollbar">
                 <!-- Se inyecta dinámicamente -->
             </div>
             
-            <div class="flex justify-end pt-4 border-t border-slate-100 dark:border-slate-700 mt-4">
-                <button onclick="closeStudyGuideModal()" class="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-sm font-semibold shadow-md transition-all">
+            <div class="flex justify-end pt-3 border-t border-slate-100 dark:border-slate-700 mt-3 shrink-0">
+                <button onclick="closeStudyGuideModal()" class="w-full sm:w-auto px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs sm:text-sm font-semibold shadow-md transition-all">
                     Entendido, ¡a estudiar!
                 </button>
             </div>
@@ -929,12 +948,12 @@
             const examCard = document.getElementById('modeExamLabel');
             
             if (mode === 'practice') {
-                practiceCard.className = "relative flex flex-col p-4 rounded-2xl border-2 border-indigo-500 bg-indigo-50/30 dark:bg-indigo-950/20 cursor-pointer select-none transition-all hover:shadow-md";
+                practiceCard.className = "relative flex flex-col p-4 rounded-2xl border-2 border-indigo-500 bg-indigo-50/30 dark:bg-indigo-950/20 cursor-pointer select-none transition-all hover:shadow-md active:scale-[0.98]";
                 practiceCard.querySelector('.border')?.classList.replace('border-slate-300', 'border-indigo-600');
-                examCard.className = "relative flex flex-col p-4 rounded-2xl border-2 border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 cursor-pointer select-none transition-all hover:shadow-md";
+                examCard.className = "relative flex flex-col p-4 rounded-2xl border-2 border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 cursor-pointer select-none transition-all hover:shadow-md active:scale-[0.98]";
             } else {
-                examCard.className = "relative flex flex-col p-4 rounded-2xl border-2 border-indigo-500 bg-indigo-50/30 dark:bg-indigo-950/20 cursor-pointer select-none transition-all hover:shadow-md";
-                practiceCard.className = "relative flex flex-col p-4 rounded-2xl border-2 border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 cursor-pointer select-none transition-all hover:shadow-md";
+                examCard.className = "relative flex flex-col p-4 rounded-2xl border-2 border-indigo-500 bg-indigo-50/30 dark:bg-indigo-950/20 cursor-pointer select-none transition-all hover:shadow-md active:scale-[0.98]";
+                practiceCard.className = "relative flex flex-col p-4 rounded-2xl border-2 border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 cursor-pointer select-none transition-all hover:shadow-md active:scale-[0.98]";
             }
         }
 
@@ -982,9 +1001,38 @@
             document.getElementById('timerContainer').classList.remove('hidden');
             startTimer();
 
+            // Ajustar visualización por defecto del mapa de navegación en móviles
+            const isMobile = window.innerWidth < 1024;
+            const mobileGridContainer = document.getElementById('mobileGridContainer');
+            const mobileGridArrow = document.getElementById('mobileGridArrow');
+            if (isMobile) {
+                mobileGridContainer.classList.add('hidden');
+                mobileGridArrow.classList.remove('rotate-180');
+            } else {
+                mobileGridContainer.classList.remove('hidden');
+            }
+
             // Renderizar la barra lateral y la pregunta actual
             renderNavigationGrid();
             renderQuestion();
+        }
+
+        // Alternar el panel del mapa de preguntas en versión móvil
+        function toggleMobileNavGrid() {
+            // Solo actuar si está en un entorno móvil/tablet (ancho < 1024px)
+            if (window.innerWidth >= 1024) return;
+            
+            const mobileGridContainer = document.getElementById('mobileGridContainer');
+            const mobileGridArrow = document.getElementById('mobileGridArrow');
+            
+            const isCollapsed = mobileGridContainer.classList.contains('hidden');
+            if (isCollapsed) {
+                mobileGridContainer.classList.remove('hidden');
+                mobileGridArrow.classList.add('rotate-180');
+            } else {
+                mobileGridContainer.classList.add('hidden');
+                mobileGridArrow.classList.remove('rotate-180');
+            }
         }
 
         // Lógica del Temporizador
@@ -1049,7 +1097,7 @@
                 // Creación del contenedor de cada opción
                 const optBtn = document.createElement('button');
                 optBtn.type = 'button';
-                optBtn.className = "w-full text-left p-4 rounded-xl border-2 transition-all flex items-center justify-between option-transition ";
+                optBtn.className = "w-full text-left p-3.5 sm:p-4 rounded-xl border-2 transition-all flex items-center justify-between option-transition active:scale-[0.99] ";
                 
                 // Mostrar colores de validación verde/rojo SI ya está validada la pregunta
                 if (isSelfValidated) {
@@ -1075,12 +1123,12 @@
                 const letterLabel = String.fromCharCode(65 + idx); // 65 es 'A'
                 
                 let optHTML = `
-                    <div class="flex items-center space-x-3 pr-2">
-                        <span class="font-bold shrink-0 text-sm flex items-center justify-center w-8 h-8 rounded-lg 
+                    <div class="flex items-center space-x-3 pr-2 min-w-0">
+                        <span class="font-bold shrink-0 text-xs sm:text-sm flex items-center justify-center w-7 h-7 sm:w-8 sm:h-8 rounded-lg 
                             ${isSelected ? 'bg-indigo-600 text-white' : 'bg-slate-200/60 text-slate-700 dark:bg-slate-700 dark:text-slate-300'}">
                             ${letterLabel}
                         </span>
-                        <span class="text-sm font-medium leading-relaxed">${opt}</span>
+                        <span class="text-xs sm:text-sm font-medium leading-relaxed break-words">${opt}</span>
                     </div>
                 `;
 
@@ -1089,7 +1137,7 @@
                     if (isCorrectIndex) {
                         optHTML += `
                             <span class="text-emerald-600 dark:text-emerald-400 bg-emerald-100 dark:bg-emerald-900/30 p-1.5 rounded-full shrink-0">
-                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5 sm:h-4 sm:w-4" viewBox="0 0 20 20" fill="currentColor">
                                     <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
                                 </svg>
                             </span>
@@ -1097,7 +1145,7 @@
                     } else if (isSelected && !isCorrectIndex) {
                         optHTML += `
                             <span class="text-rose-600 dark:text-rose-400 bg-rose-100 dark:bg-rose-900/30 p-1.5 rounded-full shrink-0">
-                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5 sm:h-4 sm:w-4" viewBox="0 0 20 20" fill="currentColor">
                                     <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd" />
                                 </svg>
                             </span>
@@ -1123,20 +1171,20 @@
                 textElement.innerText = q.explanation;
                 
                 if (isUserCorrect) {
-                    feedbackBox.className = "mt-6 p-4 rounded-2xl border border-emerald-200 bg-emerald-50/10 text-emerald-900 dark:border-emerald-800/40 dark:bg-emerald-950/10 dark:text-emerald-200 animate-fade-in";
+                    feedbackBox.className = "mt-5 p-3.5 sm:p-4 rounded-2xl border border-emerald-200 bg-emerald-50/10 text-emerald-900 dark:border-emerald-800/40 dark:bg-emerald-950/10 dark:text-emerald-200 animate-fade-in";
                     titleElement.innerText = "¡Excelente Respuesta!";
                     iconBox.className = "p-1.5 rounded-full mt-0.5 bg-emerald-100 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400";
                     iconBox.innerHTML = `
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 sm:h-5 sm:w-5" viewBox="0 0 20 20" fill="currentColor">
                             <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
                         </svg>
                     `;
                 } else {
-                    feedbackBox.className = "mt-6 p-4 rounded-2xl border border-rose-200 bg-rose-50/10 text-rose-950 dark:border-rose-800/40 dark:bg-rose-950/10 dark:text-rose-200 animate-fade-in";
+                    feedbackBox.className = "mt-5 p-3.5 sm:p-4 rounded-2xl border border-rose-200 bg-rose-50/10 text-rose-950 dark:border-rose-800/40 dark:bg-rose-950/10 dark:text-rose-200 animate-fade-in";
                     titleElement.innerText = `Respuesta Incorrecta (La correcta es la ${String.fromCharCode(65 + q.correct)})`;
                     iconBox.className = "p-1.5 rounded-full mt-0.5 bg-rose-100 dark:bg-rose-900/30 text-rose-600 dark:text-rose-400";
                     iconBox.innerHTML = `
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 sm:h-5 sm:w-5" viewBox="0 0 20 20" fill="currentColor">
                             <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd" />
                         </svg>
                     `;
@@ -1158,11 +1206,11 @@
             if (isAnswered && !isSelfValidated) {
                 // Si el usuario ya eligió una opción, pero aún no se evalúa
                 nextBtn.innerHTML = `Validar <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>`;
-                nextBtn.className = "px-6 py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold rounded-xl shadow-md shadow-emerald-500/10 transition-all flex items-center justify-center gap-1.5 text-sm";
+                nextBtn.className = "flex-1 sm:flex-none px-6 py-3.5 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold rounded-xl shadow-md shadow-emerald-500/10 transition-all flex items-center justify-center gap-1.5 text-sm active:scale-95";
             } else {
                 // Si no hay respuesta seleccionada o ya se validó
                 nextBtn.innerHTML = `Siguiente <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>`;
-                nextBtn.className = "px-6 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-xl shadow-md shadow-indigo-500/10 transition-all flex items-center justify-center gap-1.5 text-sm";
+                nextBtn.className = "flex-1 sm:flex-none px-6 py-3.5 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-xl shadow-md shadow-indigo-500/10 transition-all flex items-center justify-center gap-1.5 text-sm active:scale-95";
             }
 
             // Guardar en local progresivamente
@@ -1224,6 +1272,12 @@
             currentIdx = idx;
             renderQuestion();
             renderNavigationGrid();
+            
+            // Auto colapsar la navegación móvil al saltar a una pregunta para no tapar la pantalla
+            if (window.innerWidth < 1024) {
+                document.getElementById('mobileGridContainer').classList.add('hidden');
+                document.getElementById('mobileGridArrow').classList.remove('rotate-180');
+            }
         }
 
         function renderNavigationGrid() {
@@ -1233,7 +1287,7 @@
             questions.forEach((q, idx) => {
                 const btn = document.createElement('button');
                 btn.type = 'button';
-                btn.className = "w-full aspect-square flex flex-col items-center justify-center rounded-xl font-bold text-xs transition-all relative ";
+                btn.className = "w-full aspect-square flex flex-col items-center justify-center rounded-xl font-bold text-xs transition-all relative no-tap-highlight ";
                 
                 const isSelected = idx === currentIdx;
                 const isAnswered = userAnswers[idx] !== null;
@@ -1358,18 +1412,18 @@
                 resultTitle.innerText = "¡Excelente Desempeño!";
                 resultSubtext.innerText = "Dominas con maestría y un alto sentido crítico los constructos de la adultez media, sus bases fisiológicas y teorías psicosociales.";
                 statStatus.innerText = "Sobresaliente";
-                statStatus.className = "font-bold text-lg sm:text-xl text-emerald-400";
+                statStatus.className = "font-bold text-sm sm:text-lg text-emerald-400";
                 setTimeout(() => { triggerConfetti(); }, 400);
             } else if (finalPct >= 70) {
                 resultTitle.innerText = "¡Buen Trabajo!";
                 resultSubtext.innerText = "Posees bases sólidas para entender las etapas del ciclo vital maduro. Abre la 'Guía de Repaso' para pulir los conceptos donde tuviste errores.";
                 statStatus.innerText = "Aprobado";
-                statStatus.className = "font-bold text-lg sm:text-xl text-amber-400";
+                statStatus.className = "font-bold text-sm sm:text-lg text-amber-400";
             } else {
                 resultTitle.innerText = "Sigue Repasando";
-                resultSubtext.innerText = "La psicología evolutiva tiene bastantes autores clave (Schaie, Jung, Ryff). Aprovecha la 'Guía de Repaso' para estudiar solo lo que fallaste.";
+                resultSubtext.innerText = "La psicología de desarrollo tiene bastantes autores clave (Schaie, Jung, Ryff). Aprovecha la 'Guía de Repaso' para estudiar solo lo que fallaste.";
                 statStatus.innerText = "No Aprobado";
-                statStatus.className = "font-bold text-lg sm:text-xl text-rose-400";
+                statStatus.className = "font-bold text-sm sm:text-lg text-rose-400";
             }
 
             // Hallar mejor categoría
@@ -1446,28 +1500,28 @@
                                 ${q.id}
                             </span>
                             <div class="space-y-1">
-                                <h4 class="font-bold text-sm text-slate-800 dark:text-slate-200 leading-normal">${q.text}</h4>
+                                <h4 class="font-bold text-xs sm:text-sm text-slate-800 dark:text-slate-200 leading-normal break-words">${q.text}</h4>
                                 <span class="inline-block px-2 py-0.5 rounded bg-slate-200 text-slate-600 dark:bg-slate-800 dark:text-slate-400 font-bold text-[9px] uppercase tracking-wider">${q.category}</span>
                             </div>
                         </div>
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
                             <div class="p-2.5 rounded-lg bg-white dark:bg-slate-800 border dark:border-slate-700">
-                                <span class="text-slate-400 text-[10px] block font-semibold uppercase">Tu Respuesta:</span>
+                                <span class="text-slate-400 text-[9px] sm:text-[10px] block font-semibold uppercase">Tu Respuesta:</span>
                                 <span class="font-bold text-rose-600 dark:text-rose-400 flex items-center gap-1.5 mt-0.5">
-                                    <span class="bg-rose-100 dark:bg-rose-950/60 w-4 h-4 rounded flex items-center justify-center font-bold text-[10px]">${userSelectionLabel}</span>
-                                    ${userAns !== null ? q.options[userAns] : 'Dejada en blanco'}
+                                    <span class="bg-rose-100 dark:bg-rose-950/60 w-4 h-4 rounded flex items-center justify-center font-bold text-[9px]">${userSelectionLabel}</span>
+                                    <span class="truncate">${userAns !== null ? q.options[userAns] : 'Dejada en blanco'}</span>
                                 </span>
                             </div>
                             <div class="p-2.5 rounded-lg bg-white dark:bg-slate-800 border dark:border-slate-700">
-                                <span class="text-slate-400 text-[10px] block font-semibold uppercase">Respuesta Correcta:</span>
+                                <span class="text-slate-400 text-[9px] sm:text-[10px] block font-semibold uppercase">Respuesta Correcta:</span>
                                 <span class="font-bold text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5 mt-0.5">
-                                    <span class="bg-emerald-100 dark:bg-emerald-950/60 w-4 h-4 rounded flex items-center justify-center font-bold text-[10px]">${correctSelectionLabel}</span>
-                                    ${q.options[q.correct]}
+                                    <span class="bg-emerald-100 dark:bg-emerald-950/60 w-4 h-4 rounded flex items-center justify-center font-bold text-[9px]">${correctSelectionLabel}</span>
+                                    <span class="truncate">${q.options[q.correct]}</span>
                                 </span>
                             </div>
                         </div>
-                        <div class="p-3 bg-indigo-50/30 dark:bg-indigo-950/15 rounded-xl border border-indigo-100/50 dark:border-indigo-900/20 text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-                            <span class="font-bold text-indigo-700 dark:text-indigo-400 block text-[10px] uppercase mb-1">Fundamento Académico:</span>
+                        <div class="p-3 bg-indigo-50/30 dark:bg-indigo-950/15 rounded-xl border border-indigo-100/50 dark:border-indigo-900/20 text-[11px] sm:text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                            <span class="font-bold text-indigo-700 dark:text-indigo-400 block text-[9px] uppercase mb-1">Fundamento Académico:</span>
                             ${q.explanation}
                         </div>
                     `;
@@ -1526,22 +1580,22 @@
 
                 card.innerHTML = `
                     <!-- Encabezado del acordeón -->
-                    <button onclick="toggleAccordion('acc-${idx}')" class="w-full text-left p-4 flex items-center justify-between gap-4 hover:bg-slate-50 dark:hover:bg-slate-700/30 transition-colors">
-                        <div class="flex items-start gap-3">
+                    <button onclick="toggleAccordion('acc-${idx}')" class="w-full text-left p-4 flex items-center justify-between gap-4 hover:bg-slate-50 dark:hover:bg-slate-700/30 transition-colors no-tap-highlight">
+                        <div class="flex items-start gap-3 min-w-0">
                             <span class="w-6 h-6 shrink-0 rounded-full flex items-center justify-center font-bold text-xs mt-0.5
                                 ${userAns === null ? 'bg-slate-200 text-slate-600 dark:bg-slate-700 dark:text-slate-400' : isCorrect ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-400' : 'bg-rose-100 text-rose-700 dark:bg-rose-950/50 dark:text-rose-400'}">
                                 ${q.id}
                             </span>
-                            <div>
-                                <h4 class="font-semibold text-sm text-slate-800 dark:text-slate-200 leading-normal line-clamp-2 md:line-clamp-none">${q.text}</h4>
-                                <div class="flex flex-wrap gap-2 mt-1.5 text-[10px] font-bold">
+                            <div class="min-w-0">
+                                <h4 class="font-semibold text-xs sm:text-sm text-slate-800 dark:text-slate-200 leading-normal line-clamp-2 md:line-clamp-none">${q.text}</h4>
+                                <div class="flex flex-wrap gap-1.5 mt-1.5 text-[9px] font-bold">
                                     <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-500 dark:bg-slate-700 dark:text-slate-400 uppercase">${q.category}</span>
                                     ${isFlagged ? '<span class="px-2 py-0.5 rounded bg-amber-100 text-amber-700 dark:bg-amber-950/40 dark:text-amber-400 uppercase">Marcada</span>' : ''}
                                 </div>
                             </div>
                         </div>
                         <div class="shrink-0 text-slate-400">
-                            <svg id="arrow-acc-${idx}" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 transform transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <svg id="arrow-acc-${idx}" xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 sm:h-5 sm:w-5 transform transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
                             </svg>
                         </div>
@@ -1551,22 +1605,22 @@
                     <div id="acc-${idx}" class="hidden p-4 border-t border-slate-100 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30 text-xs sm:text-sm space-y-3">
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             <div class="p-3 rounded-xl bg-white dark:bg-slate-800 border dark:border-slate-700">
-                                <span class="text-xs text-slate-400 block mb-0.5">Tu respuesta:</span>
-                                <span class="font-bold text-slate-800 dark:text-slate-200 flex items-center gap-1.5">
-                                    ${userAns !== null ? `<span class="bg-indigo-100 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-400 w-5 h-5 rounded flex items-center justify-center font-bold text-xs">${userSelectionLabel}</span> ${q.options[userAns]}` : '<span class="text-rose-500">No contestada</span>'}
+                                <span class="text-[10px] sm:text-xs text-slate-400 block mb-0.5">Tu respuesta:</span>
+                                <span class="font-bold text-xs sm:text-sm text-slate-800 dark:text-slate-200 flex items-center gap-1.5">
+                                    ${userAns !== null ? `<span class="bg-indigo-100 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-400 w-5 h-5 rounded flex items-center justify-center font-bold text-[10px] sm:text-xs">${userSelectionLabel}</span> ${q.options[userAns]}` : '<span class="text-rose-500">No contestada</span>'}
                                 </span>
                             </div>
                             <div class="p-3 rounded-xl bg-white dark:bg-slate-800 border dark:border-slate-700">
-                                <span class="text-xs text-slate-400 block mb-0.5">Respuesta correcta:</span>
-                                <span class="font-bold text-slate-800 dark:text-slate-200 flex items-center gap-1.5">
-                                    <span class="bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400 w-5 h-5 rounded flex items-center justify-center font-bold text-xs">${correctSelectionLabel}</span> 
+                                <span class="text-[10px] sm:text-xs text-slate-400 block mb-0.5">Respuesta correcta:</span>
+                                <span class="font-bold text-xs sm:text-sm text-slate-800 dark:text-slate-200 flex items-center gap-1.5">
+                                    <span class="bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400 w-5 h-5 rounded flex items-center justify-center font-bold text-[10px] sm:text-xs">${correctSelectionLabel}</span> 
                                     ${q.options[q.correct]}
                                 </span>
                             </div>
                         </div>
                         <div class="p-4 rounded-xl bg-indigo-50/20 dark:bg-indigo-950/10 border border-indigo-100/50 dark:border-indigo-900/30">
-                            <h5 class="font-bold text-indigo-700 dark:text-indigo-400 text-xs mb-1 uppercase">Sustento Teórico del Reactivo</h5>
-                            <p class="text-slate-600 dark:text-slate-300 leading-relaxed text-xs sm:text-sm">${q.explanation}</p>
+                            <h5 class="font-bold text-indigo-700 dark:text-indigo-400 text-[10px] sm:text-xs mb-1 uppercase">Sustento Teórico del Reactivo</h5>
+                            <p class="text-slate-600 dark:text-slate-300 leading-relaxed text-xs">${q.explanation}</p>
                         </div>
                     </div>
                 `;
@@ -1597,9 +1651,9 @@
             ['all', 'correct', 'incorrect', 'flagged'].forEach(m => {
                 const btn = document.getElementById(`filterBtn-${m}`);
                 if (m === mode) {
-                    btn.className = "px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-700 shadow-sm text-slate-800 dark:text-white";
+                    btn.className = "flex-1 sm:flex-none px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold bg-white dark:bg-slate-700 shadow-sm text-slate-800 dark:text-white";
                 } else {
-                    btn.className = "px-3 py-1.5 rounded-lg text-xs font-semibold hover:bg-white dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300";
+                    btn.className = "flex-1 sm:flex-none px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold hover:bg-white dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300";
                 }
             });
 
