@@ -1,0 +1,1671 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Examen Interactivo: Adultez Media y Desarrollo</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght=300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Animaciones y estilos personalizados */
+        .option-transition {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .progress-bar-fill {
+            transition: width 0.4s ease-out;
+        }
+        /* Ocultar barra de scroll de forma elegante */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background-color: rgba(156, 163, 175, 0.3);
+            border-radius: 20px;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans min-h-screen transition-colors duration-300 dark:bg-slate-900 dark:text-slate-100">
+
+    <div id="app" class="flex flex-col min-h-screen">
+        
+        <!-- Header / Barra Superior -->
+        <header class="sticky top-0 z-40 bg-white/80 backdrop-blur-md border-b border-slate-200 dark:bg-slate-900/80 dark:border-slate-800 transition-colors">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <div class="bg-indigo-600 text-white p-2 rounded-xl shadow-md shadow-indigo-500/20">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="font-bold text-lg leading-tight tracking-tight text-slate-900 dark:text-white sm:text-xl">Adultez Media</h1>
+                        <p class="text-xs text-indigo-600 dark:text-indigo-400 font-medium">Desarrollo y Psicología Adulta</p>
+                    </div>
+                </div>
+                
+                <div class="flex items-center space-x-3">
+                    <!-- Botón para alternar modo oscuro -->
+                    <button id="themeToggleBtn" onclick="toggleTheme()" class="p-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-300 transition-colors" title="Alternar tema">
+                        <svg id="themeIconSun" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m12.728 0l-.707-.707M6.343 6.343l-.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z" />
+                        </svg>
+                        <svg id="themeIconMoon" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+                        </svg>
+                    </button>
+                    <!-- Temporizador visual -->
+                    <div id="timerContainer" class="hidden flex items-center space-x-2 bg-slate-100 dark:bg-slate-800 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-rose-500 animate-pulse" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                        <span id="timerDisplay" class="font-mono font-semibold text-slate-700 dark:text-slate-300 text-sm">00:00</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col justify-center">
+            
+            <!-- VISTA 1: Bienvenida e Introducción -->
+            <section id="viewWelcome" class="block bg-white dark:bg-slate-800 rounded-3xl p-6 sm:p-10 shadow-xl border border-slate-100 dark:border-slate-700 max-w-3xl mx-auto w-full transition-transform">
+                <div class="text-center mb-8">
+                    <span class="px-3 py-1 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-600 dark:bg-indigo-900/30 dark:text-indigo-400">Examen Completo de Preparación</span>
+                    <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 dark:text-white mt-3">Adultez Media y Desarrollo</h2>
+                    <p class="text-slate-500 dark:text-slate-400 mt-2 text-sm sm:text-base">Mide y consolida tus conocimientos teóricos sobre cambios físicos, cognitivos, morales, emocionales y psicosociales en el ciclo vital de la adultez madura.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
+                    <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-700">
+                        <h3 class="font-bold text-slate-800 dark:text-slate-200 text-sm flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-full bg-indigo-600"></span> Temas Evaluados
+                        </h3>
+                        <ul class="text-xs text-slate-600 dark:text-slate-400 mt-2 space-y-1.5 list-disc list-inside">
+                            <li>Fisiología de la adultez (Presbicia, Menopausia...)</li>
+                            <li>Modelos cognitivos (Pensamiento Posformal, Reflexivo)</li>
+                            <li>Etapas del ciclo vital de Schaie</li>
+                            <li>Encapsulación del conocimiento e inteligencias</li>
+                            <li>Modelos de desarrollo moral (Kohlberg)</li>
+                            <li>Teorías psicosociales (Erikson, Jung, Ryff, Carstensen)</li>
+                        </ul>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-700">
+                        <h3 class="font-bold text-slate-800 dark:text-slate-200 text-sm flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-full bg-indigo-600"></span> Estructura del Examen
+                        </h3>
+                        <ul class="text-xs text-slate-600 dark:text-slate-400 mt-2 space-y-1.5 list-disc list-inside">
+                            <li><strong>30 preguntas</strong> de opción múltiple de nivel académico.</li>
+                            <li>Reporte de analíticas avanzadas por categoría.</li>
+                            <li>Marcado de reactivos especiales para revisar al final.</li>
+                            <li>Opción de restaurar progreso automáticamente.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="mb-8 border-t border-slate-100 dark:border-slate-700 pt-6">
+                    <h4 class="font-bold text-slate-900 dark:text-white mb-4 text-center text-sm uppercase tracking-wider">Selecciona tu Modalidad de Estudio:</h4>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <!-- Modo Práctica -->
+                        <label class="relative flex flex-col p-4 rounded-2xl border-2 border-indigo-500 bg-indigo-50/30 dark:bg-indigo-950/20 cursor-pointer select-none transition-all hover:shadow-md" id="modePracticeLabel">
+                            <input type="radio" name="examMode" value="practice" checked class="sr-only" onchange="changeModeUI('practice')">
+                            <span class="flex items-center justify-between mb-2">
+                                <span class="font-bold text-slate-900 dark:text-white">Modo Práctica</span>
+                                <span class="bg-indigo-600 text-white p-1 rounded-full text-xs">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" viewBox="0 0 20 20" fill="currentColor">
+                                        <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                                    </svg>
+                                </span>
+                            </span>
+                            <span class="text-xs text-slate-500 dark:text-slate-400">Verifica tus respuestas al avanzar. Al presionar 'Siguiente' se evalúa el reactivo con retroalimentación pedagógica explicativa. Ideal para estudiar.</span>
+                        </label>
+
+                        <!-- Modo Simulado -->
+                        <label class="relative flex flex-col p-4 rounded-2xl border-2 border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 cursor-pointer select-none transition-all hover:shadow-md" id="modeExamLabel">
+                            <input type="radio" name="examMode" value="simulation" class="sr-only" onchange="changeModeUI('simulation')">
+                            <span class="flex items-center justify-between mb-2">
+                                <span class="font-bold text-slate-900 dark:text-white">Modo Simulación</span>
+                                <span class="border border-slate-300 dark:border-slate-600 w-5 h-5 rounded-full block"></span>
+                            </span>
+                            <span class="text-xs text-slate-500 dark:text-slate-400">Prueba real contra reloj (45 minutos). Las respuestas y la retroalimentación se revelan únicamente al finalizar la prueba completa.</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Botones de Acción Inicial -->
+                <div class="flex flex-col sm:flex-row gap-3 justify-center items-center">
+                    <button onclick="startExam(false)" class="w-full sm:w-auto px-8 py-3.5 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-xl shadow-lg shadow-indigo-500/25 transform active:scale-95 transition-all text-center">
+                        Comenzar desde cero
+                    </button>
+                    <button id="resumeBtn" onclick="startExam(true)" class="hidden w-full sm:w-auto px-6 py-3.5 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold rounded-xl shadow-lg shadow-emerald-500/25 transform active:scale-95 transition-all text-center flex items-center justify-center gap-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 1121.21 3v5H16M9 11l3 3L22 4" />
+                        </svg>
+                        Reanudar sesión anterior
+                    </button>
+                </div>
+            </section>
+
+            <!-- VISTA 2: El Examen Activo -->
+            <section id="viewQuiz" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6 w-full max-w-7xl mx-auto items-start">
+                
+                <!-- Columna Izquierda: Tarjeta de la Pregunta Actual (8/12 col) -->
+                <div class="lg:col-span-8 space-y-4">
+                    
+                    <!-- Barra de Progreso Superior -->
+                    <div class="bg-white dark:bg-slate-800 p-4 rounded-2xl border border-slate-100 dark:border-slate-700 shadow-sm flex flex-col space-y-3">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center space-x-2">
+                                <span class="text-xs font-bold bg-indigo-100 text-indigo-700 dark:bg-indigo-900/40 dark:text-indigo-300 px-2.5 py-1 rounded-md" id="categoryBadge">
+                                    Categoría
+                                </span>
+                            </div>
+                            <div class="flex items-center space-x-3 text-xs font-semibold text-slate-500 dark:text-slate-400">
+                                <span id="progressText">Pregunta 1 de 30</span>
+                                <span class="text-slate-300 dark:text-slate-600">|</span>
+                                <span id="answeredCounter">0 / 30 Respondidas</span>
+                            </div>
+                        </div>
+                        <div class="w-full bg-slate-100 dark:bg-slate-700 h-2 rounded-full overflow-hidden">
+                            <div id="progressBar" class="bg-indigo-600 h-2 rounded-full progress-bar-fill" style="width: 3.33%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Caja Principal de la Pregunta -->
+                    <div class="bg-white dark:bg-slate-800 rounded-3xl p-6 sm:p-8 border border-slate-100 dark:border-slate-700 shadow-md relative overflow-hidden">
+                        
+                        <!-- Marcador de Bandera -->
+                        <button id="flagBtn" onclick="toggleFlag()" class="absolute top-4 right-4 p-2 rounded-lg text-slate-300 dark:text-slate-600 hover:bg-slate-50 dark:hover:bg-slate-700/50 transition-colors" title="Marcar para revisar luego">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
+                            </svg>
+                        </button>
+
+                        <div class="mb-6">
+                            <span class="text-sm font-bold text-indigo-600 dark:text-indigo-400 block mb-1">Reactivo N° <span id="questionNumber">01</span></span>
+                            <h3 id="questionText" class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white leading-relaxed">
+                                Cargando pregunta...
+                            </h3>
+                        </div>
+
+                        <!-- Opciones de Respuesta -->
+                        <div id="optionsContainer" class="space-y-3.5">
+                            <!-- Inyectadas por JS -->
+                        </div>
+
+                        <!-- Panel de Retroalimentación de Práctica -->
+                        <div id="feedbackContainer" class="hidden mt-6 p-4 rounded-2xl border transition-all animate-fade-in">
+                            <div class="flex items-start gap-3">
+                                <div id="feedbackIconContainer" class="p-1.5 rounded-full mt-0.5">
+                                    <!-- Icono correcto/incorrecto -->
+                                </div>
+                                <div class="flex-grow">
+                                    <h4 id="feedbackTitle" class="font-bold text-sm">Correcto / Incorrecto</h4>
+                                    <p id="feedbackText" class="text-xs mt-1 text-slate-600 dark:text-slate-400 leading-relaxed">Explicación conceptual de la pregunta aquí.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Botonera de Control de Navegación -->
+                    <div class="flex items-center justify-between gap-3">
+                        <button id="prevBtn" onclick="prevQuestion()" class="px-5 py-3 bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 dark:bg-slate-800 dark:hover:bg-slate-700 dark:border-slate-700 dark:text-slate-200 font-semibold rounded-xl shadow-sm transition-all flex items-center justify-center gap-1.5 text-sm">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+                            </svg>
+                            Anterior
+                        </button>
+                        
+                        <div class="flex gap-2">
+                            <!-- Reiniciar -->
+                            <button onclick="openResetModal()" class="px-4 py-3 bg-slate-100 hover:bg-slate-200 text-slate-600 dark:bg-slate-850 dark:hover:bg-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 font-semibold rounded-xl text-sm transition-all flex items-center gap-1.5" title="Reiniciar examen">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                                </svg>
+                            </button>
+                            
+                            <!-- BOTÓN FINALIZAR SIEMPRE HABILITADO -->
+                            <button id="alwaysFinishBtn" onclick="confirmSubmit()" class="px-5 py-3 bg-rose-600 hover:bg-rose-700 text-white font-semibold rounded-xl shadow-md shadow-rose-500/10 transition-all flex items-center justify-center gap-1.5 text-sm" title="Finalizar Examen Ahora">
+                                <span>Finalizar</span>
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                                </svg>
+                            </button>
+
+                            <!-- Siguiente / Validar -->
+                            <button id="nextBtn" onclick="handleNext()" class="px-6 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-xl shadow-md shadow-indigo-500/10 transition-all flex items-center justify-center gap-1.5 text-sm">
+                                Siguiente
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Columna Derecha: Mapa de Progreso (4/12 col) -->
+                <div class="lg:col-span-4 bg-white dark:bg-slate-800 p-6 rounded-3xl border border-slate-100 dark:border-slate-700 shadow-md sticky top-24">
+                    <h4 class="font-bold text-slate-800 dark:text-white text-sm mb-4 flex items-center gap-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-indigo-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+                        </svg>
+                        Navegador de Preguntas
+                    </h4>
+                    
+                    <div class="grid grid-cols-5 gap-2" id="navigationGrid">
+                        <!-- Inyectado mediante JS -->
+                    </div>
+
+                    <!-- Acotaciones de colores -->
+                    <div class="mt-6 pt-5 border-t border-slate-100 dark:border-slate-700 grid grid-cols-2 gap-y-2 gap-x-4 text-[11px] font-medium text-slate-500 dark:text-slate-400">
+                        <div class="flex items-center gap-2">
+                            <span class="w-3 h-3 rounded-md bg-indigo-600"></span> Respondido
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="w-3 h-3 rounded-md border-2 border-indigo-600 dark:border-indigo-400 bg-white dark:bg-slate-800"></span> Actual
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="w-3 h-3 rounded-md bg-amber-500"></span> Marcada/Bandera
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="w-3 h-3 rounded-md bg-slate-200 dark:bg-slate-700"></span> Sin responder
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VISTA 3: Tablero de Resultados (Report Card) -->
+            <section id="viewResults" class="hidden max-w-5xl mx-auto w-full space-y-8 animate-fade-in">
+                
+                <!-- Tarjeta Principal de Calificación -->
+                <div class="bg-gradient-to-br from-indigo-900 via-indigo-850 to-indigo-950 text-white rounded-3xl p-6 sm:p-10 shadow-2xl relative overflow-hidden">
+                    <canvas id="confettiCanvas" class="absolute inset-0 pointer-events-none w-full h-full"></canvas>
+                    
+                    <div class="relative z-10 flex flex-col md:flex-row justify-between items-center gap-8">
+                        <div class="text-center md:text-left space-y-2">
+                            <span class="bg-indigo-500/30 text-indigo-200 px-3.5 py-1.5 rounded-full text-xs font-bold tracking-wider uppercase border border-indigo-400/20">Resultado Final</span>
+                            <h2 id="resultTitle" class="text-3xl sm:text-4xl font-extrabold tracking-tight mt-2">¡Excelente desempeño!</h2>
+                            <p id="resultSubtext" class="text-indigo-200 text-sm max-w-md">Tienes un entendimiento muy sólido de los paradigmas cognitivos e intelectuales de la Adultez Media.</p>
+                        </div>
+
+                        <!-- Calificación Numérica Circular -->
+                        <div class="relative flex items-center justify-center flex-shrink-0">
+                            <div class="w-36 h-36 rounded-full bg-white/10 flex flex-col items-center justify-center border-4 border-indigo-400/40 shadow-inner">
+                                <span id="scorePercentage" class="text-4xl font-extrabold text-white">93%</span>
+                                <span id="scoreFraction" class="text-xs font-semibold text-indigo-200 mt-1">28 de 30</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Métricas Secundarias -->
+                    <div class="relative z-10 grid grid-cols-2 sm:grid-cols-4 gap-4 mt-8 pt-8 border-t border-white/10 text-center">
+                        <div>
+                            <span class="block text-xs text-indigo-200">Tiempo Usado</span>
+                            <span id="statTime" class="font-bold text-lg sm:text-xl">14:25 min</span>
+                        </div>
+                        <div>
+                            <span class="block text-xs text-indigo-200">Modo de Examen</span>
+                            <span id="statMode" class="font-bold text-lg sm:text-xl capitalize">Práctica</span>
+                        </div>
+                        <div>
+                            <span class="block text-xs text-indigo-200">Más Acertado</span>
+                            <span id="statBestCategory" class="font-bold text-xs sm:text-sm block truncate px-2 mt-1">Fisiología</span>
+                        </div>
+                        <div>
+                            <span class="block text-xs text-indigo-200">Estatus</span>
+                            <span id="statStatus" class="font-bold text-lg sm:text-xl text-emerald-300">Aprobado</span>
+                        </div>
+                    </div>
+
+                    <!-- BOTÓN PRINCIPAL PARA VER LISTA DE PREGUNTAS A ESTUDIAR DE NUEVO -->
+                    <div class="relative z-10 flex justify-center mt-8 pt-6 border-t border-white/10">
+                        <button onclick="openStudyGuideModal()" class="w-full sm:w-auto px-6 py-3.5 bg-amber-500 hover:bg-amber-600 text-slate-900 font-bold rounded-2xl shadow-xl shadow-amber-500/20 transform active:scale-95 transition-all text-center flex items-center justify-center gap-2.5 text-sm tracking-wide">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-slate-900" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                            </svg>
+                            <span>Ver Preguntas que debes Estudiar de Nuevo</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Desglose Estadístico por Temas -->
+                <div class="bg-white dark:bg-slate-800 rounded-3xl p-6 border border-slate-100 dark:border-slate-700 shadow-md">
+                    <h3 class="font-bold text-slate-900 dark:text-white mb-6 text-base sm:text-lg">Analíticas de Desempeño por Categoría</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="categoryStatsContainer">
+                        <!-- Inyectado dinámicamente -->
+                    </div>
+                </div>
+
+                <!-- Historial y Revisión de Respuestas -->
+                <div class="space-y-4">
+                    <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+                        <div>
+                            <h3 class="font-bold text-slate-900 dark:text-white text-lg sm:text-xl">Revisión Completa de Reactivos</h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400">Analiza cada pregunta en detalle para consolidar las nociones en las que fallaste.</p>
+                        </div>
+                        
+                        <!-- Filtros del Historial -->
+                        <div class="flex flex-wrap gap-1.5 bg-slate-100 dark:bg-slate-800 p-1 rounded-xl">
+                            <button onclick="filterReview('all')" id="filterBtn-all" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-700 shadow-sm text-slate-800 dark:text-white">Todas</button>
+                            <button onclick="filterReview('correct')" id="filterBtn-correct" class="px-3 py-1.5 rounded-lg text-xs font-semibold hover:bg-white dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300">Correctas</button>
+                            <button onclick="filterReview('incorrect')" id="filterBtn-incorrect" class="px-3 py-1.5 rounded-lg text-xs font-semibold hover:bg-white dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300">Incorrectas</button>
+                            <button onclick="filterReview('flagged')" id="filterBtn-flagged" class="px-3 py-1.5 rounded-lg text-xs font-semibold hover:bg-white dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300">Marcadas</button>
+                        </div>
+                    </div>
+
+                    <!-- Acordeón de Revisión Detallada -->
+                    <div id="reviewContainer" class="space-y-3.5">
+                        <!-- Inyectado dinámicamente -->
+                    </div>
+                </div>
+
+                <!-- Botón de Reinicio -->
+                <div class="flex justify-center gap-4">
+                    <button onclick="resetExamState()" class="px-8 py-3.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl shadow-lg transition-all transform active:scale-95 flex items-center gap-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 1121.21 3v5H16M9 11l3 3L22 4" />
+                        </svg>
+                        Volver a Empezar Examen
+                    </button>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 py-6 mt-12 transition-colors">
+            <div class="max-w-7xl mx-auto px-4 text-center">
+                <p class="text-xs text-slate-400">Examen interactivo interactivo sobre el Desarrollo en la Adultez Media • Creado con fines de repaso y estudio pedagógico.</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- MODALES / DIÁLOGOS (Reemplazo de alert/confirm) -->
+    
+    <!-- Modal 1: Advertencia de Envío Prematuro -->
+    <div id="submitModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm hidden animate-fade-in">
+        <div class="bg-white dark:bg-slate-800 rounded-3xl p-6 max-w-md w-full border border-slate-100 dark:border-slate-700 shadow-2xl">
+            <div class="flex items-center space-x-3 text-amber-500 mb-4">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                </svg>
+                <h3 class="font-bold text-lg text-slate-900 dark:text-white">¿Finalizar el Examen?</h3>
+            </div>
+            <p id="submitModalWarningText" class="text-sm text-slate-600 dark:text-slate-400 mb-6">
+                Aún te quedan preguntas sin responder. Si terminas ahora, se evaluará solo lo que has contestado. ¿Deseas proceder?
+            </p>
+            <div class="flex space-x-3 justify-end">
+                <button onclick="closeSubmitModal()" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 dark:bg-slate-700 dark:hover:bg-slate-600 dark:text-slate-200 rounded-xl text-sm font-semibold transition-all">
+                    Volver al Examen
+                </button>
+                <button onclick="submitExam()" class="px-5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-sm font-semibold shadow-md transition-all">
+                    Sí, Finalizar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 2: Diálogo de Reinicio -->
+    <div id="resetModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm hidden animate-fade-in">
+        <div class="bg-white dark:bg-slate-800 rounded-3xl p-6 max-w-md w-full border border-slate-100 dark:border-slate-700 shadow-2xl">
+            <div class="flex items-center space-x-3 text-rose-500 mb-4">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                </svg>
+                <h3 class="font-bold text-lg text-slate-900 dark:text-white">¿Reiniciar de todas formas?</h3>
+            </div>
+            <p class="text-sm text-slate-600 dark:text-slate-400 mb-6">
+                Esta acción borrará todas tus respuestas guardadas en este intento de examen y te redirigirá a la pantalla de bienvenida.
+            </p>
+            <div class="flex space-x-3 justify-end">
+                <button onclick="closeResetModal()" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 dark:bg-slate-700 dark:hover:bg-slate-600 dark:text-slate-200 rounded-xl text-sm font-semibold transition-all">
+                    Cancelar
+                </button>
+                <button onclick="resetExamState()" class="px-5 py-2 bg-rose-600 hover:bg-rose-700 text-white rounded-xl text-sm font-semibold shadow-md transition-all">
+                    Reiniciar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 3: Guía Personalizada de Estudio (Preguntas para volver a estudiar) -->
+    <div id="studyGuideModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm hidden animate-fade-in">
+        <div class="bg-white dark:bg-slate-800 rounded-3xl p-6 max-w-3xl w-full max-h-[85vh] overflow-hidden flex flex-col border border-slate-100 dark:border-slate-700 shadow-2xl">
+            <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-700 pb-4 mb-4">
+                <div class="flex items-center space-x-3 text-amber-500">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                    </svg>
+                    <h3 class="font-bold text-lg text-slate-900 dark:text-white">Plan de Repaso: Preguntas a Estudiar de Nuevo</h3>
+                </div>
+                <button onclick="closeStudyGuideModal()" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+            
+            <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">
+                Hemos recopilado las preguntas que contestaste de manera incorrecta o dejaste vacías. Úsalas junto con sus fundamentos científicos para consolidar tu aprendizaje teórico.
+            </p>
+            
+            <!-- Contenedor dinámico de lista -->
+            <div id="studyGuideList" class="flex-grow overflow-y-auto space-y-4 pr-1 custom-scrollbar">
+                <!-- Se inyecta dinámicamente -->
+            </div>
+            
+            <div class="flex justify-end pt-4 border-t border-slate-100 dark:border-slate-700 mt-4">
+                <button onclick="closeStudyGuideModal()" class="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-sm font-semibold shadow-md transition-all">
+                    Entendido, ¡a estudiar!
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Declaración del set de datos correspondiente a los 30 reactivos provistos
+        const questions = [
+            {
+                id: 1,
+                text: "Una profesionista analiza dos decisiones de vida, reconoce que ninguna es perfecta y elige una solución intermedia aceptando contradicciones e incertidumbre. Esto refleja principalmente:",
+                options: [
+                    "Pensamiento formal",
+                    "Pensamiento posformal",
+                    "Pensamiento concreto",
+                    "Pensamiento egocéntrico"
+                ],
+                correct: 1, // B
+                category: "Desarrollo Cognitivo",
+                explanation: "El pensamiento posformal se caracteriza por la capacidad de procesar contradicciones, integrar la lógica objetiva con la experiencia subjetiva, y aceptar la incertidumbre de la vida en lugar de buscar verdades absolutas."
+            },
+            {
+                id: 2,
+                text: "Una mujer dirige un gran equipo de investigación, coordina recursos humanos, presupuesto y relaciones entre instituciones. Según Schaie, esto corresponde a la etapa:",
+                options: [
+                    "Logro",
+                    "Responsabilidad",
+                    "Ejecutiva",
+                    "Reorganización"
+                ],
+                correct: 2, // C
+                category: "Etapas de Schaie",
+                explanation: "La etapa ejecutiva, según K. Warner Schaie, es un desarrollo de la adultez media donde la persona aplica sus facultades intelectuales a sistemas u organizaciones complejas que repercuten de forma colectiva."
+            },
+            {
+                id: 3,
+                text: "Un hombre de 48 años necesita alejar los documentos para leerlos mejor, pero sigue viendo bien de lejos. Este cambio se llama:",
+                options: [
+                    "Miopía",
+                    "Presbicia",
+                    "Presbiacusia",
+                    "Catarata"
+                ],
+                correct: 1, // B
+                category: "Fisiología y Salud",
+                explanation: "La presbicia es la pérdida gradual y fisiológica de la flexibilidad del cristalino ocular para enfocar objetos de cerca, común en adultos que superan los 40 años."
+            },
+            {
+                id: 4,
+                text: "Una profesora de 55 años conserva gran dominio de su disciplina por experiencia acumulada, pero tarda más en aprender un programa nuevo. Esto ilustra mejor:",
+                options: [
+                    "Memoria sensorial y atención",
+                    "Inteligencia fluida e inteligencia cristalizada",
+                    "Pensamiento abstracto y concreto",
+                    "Inteligencia emocional y moral"
+                ],
+                correct: 1, // B
+                category: "Desarrollo Cognitivo",
+                explanation: "La experiencia acumulada representa la inteligencia cristalizada (que se mantiene o mejora con la edad), mientras que la velocidad para asimilar dinámicas tecnológicas nuevas mide la inteligencia fluida (que declina levemente en la adultez media)."
+            },
+            {
+                id: 5,
+                text: "Una mujer de 46 años presenta cambios hormonales e irregularidad menstrual antes de dejar de menstruar por completo. Esto corresponde a:",
+                options: [
+                    "Menopausia",
+                    "Perimenopausia",
+                    "Climaterio tardío",
+                    "Pubertad tardía"
+                ],
+                correct: 1, // B
+                category: "Fisiología y Salud",
+                explanation: "La perimenopausia es la etapa de transición hormonal donde la producción ovárica fluctúa intensamente, causando irregularidad en el ciclo antes de la menopausia (cese definitivo)."
+            },
+            {
+                id: 6,
+                text: "Un hombre orienta a jóvenes, comparte experiencia laboral y participa en proyectos comunitarios porque quiere dejar huella en otros. Esto refleja:",
+                options: [
+                    "Estancamiento",
+                    "Generatividad",
+                    "Intimidad",
+                    "Reintegración"
+                ],
+                correct: 1, // B
+                category: "Teorías Psicosociales",
+                explanation: "La generatividad (en el modelo de Erikson) consiste en el interés de guiar, mentorear y nutrir a la próxima generación, contribuyendo al bienestar de la sociedad futura."
+            },
+            {
+                id: 7,
+                text: "Una médica recién convertida en madre reconoce que debe equilibrar desarrollo profesional y vida familiar, sin soluciones absolutas. Esto es un ejemplo de:",
+                options: [
+                    "Pensamiento posformal",
+                    "Pensamiento mágico",
+                    "Pensamiento moral preconvencional",
+                    "Pensamiento rígido"
+                ],
+                correct: 0, // A
+                category: "Desarrollo Cognitivo",
+                explanation: "El pensamiento posformal tolera las ambigüedades e inconsistencias de la vida práctica, lo cual es típico cuando un adulto de mediana edad intenta balancear metas laborales y familiares complejas."
+            },
+            {
+                id: 8,
+                text: "Un hombre debe resolver problemas prácticos de su familia y empleados. En el modelo de Schaie, esto pertenece a la etapa:",
+                options: [
+                    "Adquisitiva",
+                    "Logro",
+                    "Responsabilidad",
+                    "Creación del legado"
+                ],
+                correct: 2, // C
+                category: "Etapas de Schaie",
+                explanation: "La etapa de responsabilidad de Schaie involucra el uso del intelecto para resolver situaciones prácticas y sustentar compromisos ligados a la familia directa y empleados o colaboradores."
+            },
+            {
+                id: 9,
+                text: "Una mujer de 45 años decide retomar estudios y construir nuevos proyectos porque siente que aún puede desarrollarse. Desde el enfoque humanista esto expresa:",
+                options: [
+                    "Autorrealización",
+                    "Represión",
+                    "Estancamiento",
+                    "Dependencia emocional"
+                ],
+                correct: 0, // A
+                category: "Teorías Psicosociales",
+                explanation: "La autorrealización (enfatizada por Abraham Maslow) se define como el impulso inherente del ser humano por expandir sus potencialidades creativas, intelectuales y emocionales a lo largo de la vida."
+            },
+            {
+                id: 10,
+                text: "Un adulto que ha mantenido ejercicio, buen sueño y no fuma llega a la adultez media con mejor salud general. Esto muestra que:",
+                options: [
+                    "La genética es lo único importante",
+                    "Los hábitos no influyen en la salud",
+                    "Los estilos de vida modifican la magnitud de las pérdidas funcionales",
+                    "El envejecimiento no puede prevenirse en nada"
+                ],
+                correct: 2, // C
+                category: "Fisiología y Salud",
+                explanation: "Aunque existen pérdidas biológicas inevitables debido al envejecimiento primario, un estilo de vida proactivo puede moldear y disminuir la magnitud de las mermas o la vulnerabilidad física."
+            },
+            {
+                id: 11,
+                text: "Una psicóloga disfruta enseñar a colegas jóvenes y considera valioso transmitir lo que sabe. Eso representa:",
+                options: [
+                    "Autorregulación",
+                    "Generatividad según Erikson",
+                    "Acomodación de identidad",
+                    "Selectividad socioemocional"
+                ],
+                correct: 1, // B
+                category: "Teorías Psicosociales",
+                explanation: "Mentorear a profesionales de menor edad y gozar de la preservación de la experiencia es una clara manifestación de la generatividad frente al estancamiento descrita por Erik Erikson."
+            },
+            {
+                id: 12,
+                text: "Un profesor de 61 años entiende bien cuando le hablan de frente, pero le cuesta escuchar en ambientes ruidosos. El cambio fisiológico es:",
+                options: [
+                    "Tinnitus",
+                    "Presbiacusia",
+                    "Presbicia",
+                    "Miopía"
+                ],
+                correct: 1, // B
+                category: "Fisiología y Salud",
+                explanation: "La presbiacusia es la pérdida de audición fisiológica relacionada con la edad avanzada, que inicia frecuentemente dificultando el procesamiento de frecuencias altas o el habla entre el ruido ambiental."
+            },
+            {
+                id: 13,
+                text: "Una arquitecta de 47 años revisa su vida, cambia metas y redefine el sentido de su trabajo. Esto ejemplifica:",
+                options: [
+                    "Crisis adolescente",
+                    "Revisión de la mitad de la vida",
+                    "Etapa de logro",
+                    "Crisis de confianza"
+                ],
+                correct: 1, // B
+                category: "Teorías Psicosociales",
+                explanation: "La revisión de la mitad de la vida es una fase introspectiva común en la adultez media, donde se examinan metas pasadas, deudas de desarrollo y se reestructuran los objetivos futuros."
+            },
+            {
+                id: 14,
+                text: "Una mujer con estudios normales sigue preocupada por su salud debido a estrés laboral y familiar. El caso refleja la influencia de:",
+                options: [
+                    "La herencia genética solamente",
+                    "El estrés como factor relacionado con la salud",
+                    "La inteligencia cristalizada",
+                    "El estilo de apego"
+                ],
+                correct: 1, // B
+                category: "Fisiología y Salud",
+                explanation: "El estrés psicológico y laboral produce descargas de cortisol que merman la efectividad de la respuesta inmune, convirtiéndose en un factor de morbilidad directo en la madurez."
+            },
+            {
+                id: 15,
+                text: "Un hombre de 57 años reduce sus relaciones sociales amplias y se concentra en vínculos cercanos y significativos. Esto se relaciona con:",
+                options: [
+                    "Caravana social",
+                    "Selectividad socioemocional",
+                    "Pensamiento posformal",
+                    "Resiliencia del yo"
+                ],
+                correct: 1, // B
+                category: "Teorías Psicosociales",
+                explanation: "La teoría de la selectividad socioemocional de Laura Carstensen argumenta que, a medida que el horizonte temporal percibido se reduce, el ser humano se enfoca en conexiones afectivas estrechas y de alta calidad."
+            },
+            {
+                id: 16,
+                text: "Una ingeniera promovida a un cargo directivo descubre nuevas habilidades y cambia la forma en que se percibe. Esto es:",
+                options: [
+                    "Asimilación de identidad",
+                    "Acomodación de identidad",
+                    "Generatividad",
+                    "Individuación"
+                ],
+                correct: 1, // B
+                category: "Teorías Psicosociales",
+                explanation: "Según el modelo de Susan Krauss Whitbourne, la acomodación de identidad implica reestructurar el autoconcepto existente para integrar nuevas facetas o capacidades experimentadas de forma reciente."
+            },
+            {
+                id: 17,
+                text: "Una mujer que antes vivía para el trabajo ahora retoma pintura y meditación. Esto se asocia con:",
+                options: [
+                    "Jung",
+                    "Freud",
+                    "Kohlberg",
+                    "Piaget"
+                ],
+                correct: 0, // A
+                category: "Teorías Psicosociales",
+                explanation: "Carl Jung propuso que la mitad de la vida exige una individuación: un proceso de equilibrio donde se integra la psique y se recuperan intereses reprimidos o postergados previamente."
+            },
+            {
+                id: 18,
+                text: "Un hombre mantiene contacto con muchas personas, pero su apoyo emocional principal viene de esposa, hermanos y un amigo. Esto ilustra:",
+                options: [
+                    "Red de refuerzo",
+                    "Caravana social",
+                    "Grupo de logro",
+                    "Familia extensa exclusivamente"
+                ],
+                correct: 1, // B
+                category: "Teorías Psicosociales",
+                explanation: "La caravana social (de Toni Antonucci) es el grupo estable y dinámico de personas afectivamente significativas que brindan apoyo constante a un individuo en su tránsito vital."
+            },
+            {
+                id: 19,
+                text: "Una persona se siente satisfecha con su vida porque tiene relaciones cercanas, autonomía, propósito, dominio del entorno y crecimiento personal. El modelo es:",
+                options: [
+                    "Maslow",
+                    "Ryff",
+                    "Schaie",
+                    "Carstensen"
+                ],
+                correct: 1, // B
+                category: "Teorías Psicosociales",
+                explanation: "Carol Ryff propone una taxonomía multidimensional de bienestar psicológico estructurada en 6 dimensiones: autoaceptación, relaciones interpersonales, autonomía, dominio del entorno, propósito y crecimiento."
+            },
+            {
+                id: 20,
+                text: "Una mujer cuestiona decisiones pasadas, reorganiza prioridades y busca más satisfacción futura. Esto corresponde a:",
+                options: [
+                    "Revisión de la mitad de la vida",
+                    "Pensamiento concreto",
+                    "Crisis de identidad juvenil",
+                    "Moral convencional"
+                ],
+                correct: 0, // A
+                category: "Teorías Psicosociales",
+                explanation: "Cuestionar el balance vital acumulado para redirigir la energía hacia metas acordes con los valores actuales forma parte del proceso constructivo de revisión de la mitad de la vida."
+            },
+            {
+                id: 21,
+                text: "Una cirujana identifica patrones complejos muy rápido gracias a décadas de experiencia, aunque tarda más en aprender tecnología nueva. Esto se relaciona con:",
+                options: [
+                    "Pensamiento egocéntrico",
+                    "Encapsulación del conocimiento",
+                    "Memoria procedimental",
+                    "Desarrollo moral"
+                ],
+                correct: 1, // B
+                category: "Desarrollo Cognitivo",
+                explanation: "La encapsulación (según Rybash, Hoyer y Roodin) ocurre cuando habilidades fluidas (como el procesamiento) se encapsulan o especializan en áreas específicas de dominio para compensar mermas universales."
+            },
+            {
+                id: 22,
+                text: "Un adulto reduce su jornada laboral para escribir un libro autobiográfico y dejar algo para sus nietos. Según Schaie, esto es:",
+                options: [
+                    "Logro",
+                    "Reorganización",
+                    "Creación del legado",
+                    "Ejecutiva"
+                ],
+                correct: 2, // C
+                category: "Etapas de Schaie",
+                explanation: "La etapa de creación del legado dentro del modelo evolutivo de Schaie ocurre en el declive del ciclo medio o tardío, y persigue registrar la historia familiar y legar objetos o conocimientos significativos."
+            },
+            {
+                id: 23,
+                text: "Una mujer observa que la salida de su hija del hogar le permitió retomar estudios y fortalecer su relación de pareja. La interpretación más adecuada es:",
+                options: [
+                    "El cambio puede abrir nuevas oportunidades de desarrollo",
+                    "La adultez media solo implica pérdida",
+                    "La independencia del hijo impide el crecimiento",
+                    "El desarrollo adulto se detiene en esa etapa"
+                ],
+                correct: 0, // A
+                category: "Teorías Psicosociales",
+                explanation: "Frente al estereotipo del 'nido vacío' como experiencia de sufrimiento y duelo patológico, la evidencia psicológica demuestra que este hito puede revitalizar matrimonios y abrir nuevos frentes de desarrollo profesional."
+            },
+            {
+                id: 24,
+                text: "Un hombre cuida a su padre anciano mientras administra un negocio familiar. Esto se relaciona con:",
+                options: [
+                    "Relaciones con padres ancianos y cuidado familiar",
+                    "Pensamiento posformal",
+                    "Etapa adquisitiva",
+                    "Autorrealización únicamente"
+                ],
+                correct: 0, // A
+                category: "Teorías Psicosociales",
+                explanation: "Este hito expone el concepto de la generación sándwich, típica de la adultez media, donde las demandas concurrentes de cuidar de los ascendientes ancianos coinciden con la crianza o el soporte empresarial."
+            },
+            {
+                id: 25,
+                text: "Una persona pierde el empleo, luego abre un negocio y siente que salió fortalecida de la experiencia. Esto representa:",
+                options: [
+                    "Intimidad",
+                    "Resiliencia del yo",
+                    "Estancamiento",
+                    "Reintegración"
+                ],
+                correct: 1, // B
+                category: "Teorías Psicosociales",
+                explanation: "La resiliencia del yo (ego-resiliency) refiere a la flexibilidad, capacidad de recuperación y de adaptación creativa de un individuo frente a estresores críticos o golpes de la vida real."
+            },
+            {
+                id: 26,
+                text: "Un adulto duerme poco, fuma, bebe alcohol con frecuencia y hace poca actividad física. ¿Qué principio explica mejor las consecuencias futuras?",
+                options: [
+                    "Los hábitos actuales no influyen",
+                    "Los estilos de vida actuales constituyen la base del funcionamiento físico a largo plazo",
+                    "Solo la edad determina la salud",
+                    "La adultez no cambia la salud"
+                ],
+                correct: 1, // B
+                category: "Fisiología y Salud",
+                explanation: "El estado cardiovascular, cognitivo y de salud general de los últimos años del ciclo vital es el resultado directo de la acumulación de hábitos nocivos o virtuosos desarrollados en la mediana edad."
+            },
+            {
+                id: 27,
+                text: "Una empresa busca personas que resuelvan problemas nuevos usando razonamiento abstracto, sin depender tanto de la experiencia previa. Esto evalúa:",
+                options: [
+                    "Inteligencia cristalizada",
+                    "Inteligencia fluida",
+                    "Inteligencia emocional",
+                    "Pensamiento reflexivo"
+                ],
+                correct: 1, // B
+                category: "Desarrollo Cognitivo",
+                explanation: "La inteligencia fluida representa el potencial de la maquinaria neural para resolver acertijos, razonar lógicamente y abstraer patrones en dinámicas que no requieren entrenamiento formal previo."
+            },
+            {
+                id: 28,
+                text: "Una persona evalúa constantemente sus creencias, analiza evidencia y considera consecuencias antes de decidir. Este tipo de pensamiento es:",
+                options: [
+                    "Pensamiento reflexivo",
+                    "Pensamiento concreto",
+                    "Pensamiento mágico",
+                    "Pensamiento automátizado"
+                ],
+                correct: 0, // A
+                category: "Desarrollo Cognitivo",
+                explanation: "El pensamiento reflexivo (definido conceptualmente por John Dewey) es la evaluación activa, sostenida y crítica de las creencias y asunciones basándose en la justificación factual y lógica de sus consecuencias."
+            },
+            {
+                id: 29,
+                text: "Según Salovey y Mayer, la capacidad de entender y regular las emociones se llama:",
+                options: [
+                    "Inteligencia social",
+                    "Inteligencia emocional",
+                    "Inteligencia práctica",
+                    "Inteligencia cristalizada"
+                ],
+                correct: 1, // B
+                category: "Desarrollo Moral y Emocional",
+                explanation: "Peter Salovey y John Mayer definieron la inteligencia emocional como la habilidad para percibir, facilitar, asimilar, comprender y regular emociones, promoviendo el crecimiento intelectual y afectivo."
+            },
+            {
+                id: 30,
+                text: "En Kohlberg, la persona que sigue principios éticos universales basados en la razón se ubica en el nivel:",
+                options: [
+                    "Preconvencional",
+                    "Convencional",
+                    "Postconvencional",
+                    "Imposibilitado"
+                ],
+                correct: 2, // C
+                category: "Desarrollo Moral y Emocional",
+                explanation: "El nivel postconvencional (o de principios) de Lawrence Kohlberg se caracteriza por un juicio basado en la justicia social, los derechos de las personas y principios de orden ético universal que pueden entrar en conflicto con leyes escritas."
+            }
+        ];
+
+        // Estados principales de la sesión
+        let currentIdx = 0;
+        let userAnswers = Array(questions.length).fill(null);
+        let flaggedQuestions = Array(questions.length).fill(false);
+        let validatedQuestions = Array(questions.length).fill(false); // Seguimiento de validaciones individuales por pregunta
+        let examMode = 'practice'; // 'practice' o 'simulation'
+        let timerSeconds = 0;
+        let timerInterval = null;
+        let isTimerRunning = false;
+        let reviewFilter = 'all';
+
+        // Intentar restaurar datos de localStorage en el arranque
+        window.onload = function() {
+            const savedState = localStorage.getItem('adultez_exam_state');
+            if (savedState) {
+                document.getElementById('resumeBtn').classList.remove('hidden');
+            }
+            
+            // Cargar tema por defecto o guardado
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            if (savedTheme === 'dark') {
+                document.documentElement.classList.add('dark');
+                updateThemeIcons(true);
+            } else {
+                updateThemeIcons(false);
+            }
+        }
+
+        // Configuración para el tema Claro/Oscuro
+        function toggleTheme() {
+            const isDark = document.documentElement.classList.toggle('dark');
+            localStorage.setItem('theme', isDark ? 'dark' : 'light');
+            updateThemeIcons(isDark);
+        }
+
+        function updateThemeIcons(isDark) {
+            const sunIcon = document.getElementById('themeIconSun');
+            const moonIcon = document.getElementById('themeIconMoon');
+            if (isDark) {
+                sunIcon.classList.remove('hidden');
+                moonIcon.classList.add('hidden');
+            } else {
+                sunIcon.classList.add('hidden');
+                moonIcon.classList.remove('hidden');
+            }
+        }
+
+        // Cambiar estilos de las cajas de los modos de juego al interactuar
+        function changeModeUI(mode) {
+            const practiceCard = document.getElementById('modePracticeLabel');
+            const examCard = document.getElementById('modeExamLabel');
+            
+            if (mode === 'practice') {
+                practiceCard.className = "relative flex flex-col p-4 rounded-2xl border-2 border-indigo-500 bg-indigo-50/30 dark:bg-indigo-950/20 cursor-pointer select-none transition-all hover:shadow-md";
+                practiceCard.querySelector('.border')?.classList.replace('border-slate-300', 'border-indigo-600');
+                examCard.className = "relative flex flex-col p-4 rounded-2xl border-2 border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 cursor-pointer select-none transition-all hover:shadow-md";
+            } else {
+                examCard.className = "relative flex flex-col p-4 rounded-2xl border-2 border-indigo-500 bg-indigo-50/30 dark:bg-indigo-950/20 cursor-pointer select-none transition-all hover:shadow-md";
+                practiceCard.className = "relative flex flex-col p-4 rounded-2xl border-2 border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 cursor-pointer select-none transition-all hover:shadow-md";
+            }
+        }
+
+        // Guardar progreso en almacenamiento local
+        function saveProgressToLocal() {
+            const state = {
+                currentIdx,
+                userAnswers,
+                flaggedQuestions,
+                validatedQuestions,
+                examMode,
+                timerSeconds
+            };
+            localStorage.setItem('adultez_exam_state', JSON.stringify(state));
+        }
+
+        // Iniciar examen
+        function startExam(resume = false) {
+            if (resume) {
+                const savedState = JSON.parse(localStorage.getItem('adultez_exam_state'));
+                if (savedState) {
+                    currentIdx = savedState.currentIdx;
+                    userAnswers = savedState.userAnswers;
+                    flaggedQuestions = savedState.flaggedQuestions;
+                    validatedQuestions = savedState.validatedQuestions || Array(questions.length).fill(false);
+                    examMode = savedState.examMode;
+                    timerSeconds = savedState.timerSeconds;
+                }
+            } else {
+                const selectedMode = document.querySelector('input[name="examMode"]:checked').value;
+                examMode = selectedMode;
+                currentIdx = 0;
+                userAnswers = Array(questions.length).fill(null);
+                flaggedQuestions = Array(questions.length).fill(false);
+                validatedQuestions = Array(questions.length).fill(false);
+                timerSeconds = 0;
+                localStorage.removeItem('adultez_exam_state');
+            }
+
+            // Ocultar bienvenida, mostrar cuestionario
+            document.getElementById('viewWelcome').classList.add('hidden');
+            document.getElementById('viewQuiz').classList.remove('hidden');
+
+            // Iniciar temporizador
+            document.getElementById('timerContainer').classList.remove('hidden');
+            startTimer();
+
+            // Renderizar la barra lateral y la pregunta actual
+            renderNavigationGrid();
+            renderQuestion();
+        }
+
+        // Lógica del Temporizador
+        function startTimer() {
+            clearInterval(timerInterval);
+            isTimerRunning = true;
+            timerInterval = setInterval(() => {
+                if (isTimerRunning) {
+                    timerSeconds++;
+                    updateTimerDisplay();
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const mins = Math.floor(timerSeconds / 60).toString().padStart(2, '0');
+            const secs = (timerSeconds % 60).toString().padStart(2, '0');
+            document.getElementById('timerDisplay').innerText = `${mins}:${secs}`;
+        }
+
+        function renderQuestion() {
+            const q = questions[currentIdx];
+            
+            // Actualizar textos básicos
+            document.getElementById('questionNumber').innerText = q.id.toString().padStart(2, '0');
+            document.getElementById('questionText').innerText = q.text;
+            document.getElementById('categoryBadge').innerText = q.category;
+            
+            // Progreso
+            document.getElementById('progressText').innerText = `Pregunta ${currentIdx + 1} de ${questions.length}`;
+            const answeredCount = userAnswers.filter(ans => ans !== null).length;
+            document.getElementById('answeredCounter').innerText = `${answeredCount} / ${questions.length} Respondidas`;
+            
+            // Barra de progreso visual
+            const pct = ((currentIdx + 1) / questions.length) * 100;
+            document.getElementById('progressBar').style.width = `${pct}%`;
+
+            // Marcar bandera si aplica
+            const flagBtn = document.getElementById('flagBtn');
+            if (flaggedQuestions[currentIdx]) {
+                flagBtn.classList.add('text-amber-500');
+                flagBtn.classList.remove('text-slate-300', 'dark:text-slate-600');
+                flagBtn.setAttribute('title', 'Quitar marca de revisión');
+            } else {
+                flagBtn.classList.remove('text-amber-500');
+                flagBtn.classList.add('text-slate-300', 'dark:text-slate-600');
+                flagBtn.setAttribute('title', 'Marcar para revisar luego');
+            }
+
+            // Renderizar Opciones
+            const container = document.getElementById('optionsContainer');
+            container.innerHTML = '';
+
+            const isAnswered = userAnswers[currentIdx] !== null;
+            const chosenOption = userAnswers[currentIdx];
+            const isSelfValidated = validatedQuestions[currentIdx];
+
+            q.options.forEach((opt, idx) => {
+                const isSelected = chosenOption === idx;
+                const isCorrectIndex = q.correct === idx;
+                
+                // Creación del contenedor de cada opción
+                const optBtn = document.createElement('button');
+                optBtn.type = 'button';
+                optBtn.className = "w-full text-left p-4 rounded-xl border-2 transition-all flex items-center justify-between option-transition ";
+                
+                // Mostrar colores de validación verde/rojo SI ya está validada la pregunta
+                if (isSelfValidated) {
+                    optBtn.disabled = true;
+                    if (isSelected && isCorrectIndex) {
+                        optBtn.className += "border-emerald-500 bg-emerald-50/30 dark:bg-emerald-950/10 text-emerald-900 dark:text-emerald-300";
+                    } else if (isSelected && !isCorrectIndex) {
+                        optBtn.className += "border-rose-500 bg-rose-50/30 dark:bg-rose-950/10 text-rose-900 dark:text-rose-300";
+                    } else if (isCorrectIndex) {
+                        optBtn.className += "border-emerald-500 bg-emerald-50/10 dark:bg-emerald-950/5 text-emerald-800 dark:text-emerald-400";
+                    } else {
+                        optBtn.className += "border-slate-100 dark:border-slate-800 text-slate-400 dark:text-slate-600 cursor-not-allowed";
+                    }
+                } else {
+                    // Seleccionada sin validar (resaltado azul/índigo)
+                    if (isSelected) {
+                        optBtn.className += "border-indigo-600 bg-indigo-50/30 dark:bg-indigo-950/25 text-indigo-900 dark:text-indigo-200 ring-2 ring-indigo-500/10";
+                    } else {
+                        optBtn.className += "border-slate-100 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 bg-slate-50/50 dark:bg-slate-800/40 text-slate-700 dark:text-slate-300";
+                    }
+                }
+
+                const letterLabel = String.fromCharCode(65 + idx); // 65 es 'A'
+                
+                let optHTML = `
+                    <div class="flex items-center space-x-3 pr-2">
+                        <span class="font-bold shrink-0 text-sm flex items-center justify-center w-8 h-8 rounded-lg 
+                            ${isSelected ? 'bg-indigo-600 text-white' : 'bg-slate-200/60 text-slate-700 dark:bg-slate-700 dark:text-slate-300'}">
+                            ${letterLabel}
+                        </span>
+                        <span class="text-sm font-medium leading-relaxed">${opt}</span>
+                    </div>
+                `;
+
+                // Añadir iconos de validación si está validado
+                if (isSelfValidated) {
+                    if (isCorrectIndex) {
+                        optHTML += `
+                            <span class="text-emerald-600 dark:text-emerald-400 bg-emerald-100 dark:bg-emerald-900/30 p-1.5 rounded-full shrink-0">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                                </svg>
+                            </span>
+                        `;
+                    } else if (isSelected && !isCorrectIndex) {
+                        optHTML += `
+                            <span class="text-rose-600 dark:text-rose-400 bg-rose-100 dark:bg-rose-900/30 p-1.5 rounded-full shrink-0">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
+                                    <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd" />
+                                </svg>
+                            </span>
+                        `;
+                    }
+                }
+
+                optBtn.innerHTML = optHTML;
+                optBtn.onclick = () => selectOption(idx);
+                container.appendChild(optBtn);
+            });
+
+            // Administrar visibilidad de retroalimentación
+            const feedbackBox = document.getElementById('feedbackContainer');
+            if (isSelfValidated) {
+                feedbackBox.classList.remove('hidden');
+                
+                const isUserCorrect = chosenOption === q.correct;
+                const titleElement = document.getElementById('feedbackTitle');
+                const textElement = document.getElementById('feedbackText');
+                const iconBox = document.getElementById('feedbackIconContainer');
+                
+                textElement.innerText = q.explanation;
+                
+                if (isUserCorrect) {
+                    feedbackBox.className = "mt-6 p-4 rounded-2xl border border-emerald-200 bg-emerald-50/10 text-emerald-900 dark:border-emerald-800/40 dark:bg-emerald-950/10 dark:text-emerald-200 animate-fade-in";
+                    titleElement.innerText = "¡Excelente Respuesta!";
+                    iconBox.className = "p-1.5 rounded-full mt-0.5 bg-emerald-100 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400";
+                    iconBox.innerHTML = `
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                        </svg>
+                    `;
+                } else {
+                    feedbackBox.className = "mt-6 p-4 rounded-2xl border border-rose-200 bg-rose-50/10 text-rose-950 dark:border-rose-800/40 dark:bg-rose-950/10 dark:text-rose-200 animate-fade-in";
+                    titleElement.innerText = `Respuesta Incorrecta (La correcta es la ${String.fromCharCode(65 + q.correct)})`;
+                    iconBox.className = "p-1.5 rounded-full mt-0.5 bg-rose-100 dark:bg-rose-900/30 text-rose-600 dark:text-rose-400";
+                    iconBox.innerHTML = `
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd" />
+                        </svg>
+                    `;
+                }
+            } else {
+                feedbackBox.classList.add('hidden');
+            }
+
+            // Administrar botones Siguiente/Anterior
+            document.getElementById('prevBtn').disabled = currentIdx === 0;
+            if (currentIdx === 0) {
+                document.getElementById('prevBtn').classList.add('opacity-50', 'cursor-not-allowed');
+            } else {
+                document.getElementById('prevBtn').classList.remove('opacity-50', 'cursor-not-allowed');
+            }
+
+            // Actualizar etiqueta del botón Siguiente / Validar
+            const nextBtn = document.getElementById('nextBtn');
+            if (isAnswered && !isSelfValidated) {
+                // Si el usuario ya eligió una opción, pero aún no se evalúa
+                nextBtn.innerHTML = `Validar <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>`;
+                nextBtn.className = "px-6 py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold rounded-xl shadow-md shadow-emerald-500/10 transition-all flex items-center justify-center gap-1.5 text-sm";
+            } else {
+                // Si no hay respuesta seleccionada o ya se validó
+                nextBtn.innerHTML = `Siguiente <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>`;
+                nextBtn.className = "px-6 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-xl shadow-md shadow-indigo-500/10 transition-all flex items-center justify-center gap-1.5 text-sm";
+            }
+
+            // Guardar en local progresivamente
+            saveProgressToLocal();
+        }
+
+        // Selección de opción de respuesta
+        function selectOption(optionIndex) {
+            // Si ya está validada, bloquear clics adicionales
+            if (validatedQuestions[currentIdx]) {
+                return;
+            }
+
+            userAnswers[currentIdx] = optionIndex;
+            
+            // Re-renderizar la pregunta
+            renderQuestion();
+            
+            // Actualizar la grilla de navegación
+            updateNavigationGridItem(currentIdx);
+        }
+
+        // Lógica para avanzar / validar
+        function handleNext() {
+            const isAnswered = userAnswers[currentIdx] !== null;
+            const isSelfValidated = validatedQuestions[currentIdx];
+
+            // Si hay respuesta seleccionada pero no ha sido validada, validamos y mostramos colores
+            if (isAnswered && !isSelfValidated) {
+                validatedQuestions[currentIdx] = true;
+                renderQuestion();
+                renderNavigationGrid();
+                return;
+            }
+
+            // Si ya está validada o no hay respuesta seleccionada, avanzamos normal
+            if (currentIdx < questions.length - 1) {
+                currentIdx++;
+                renderQuestion();
+                renderNavigationGrid();
+            }
+        }
+
+        function toggleFlag() {
+            flaggedQuestions[currentIdx] = !flaggedQuestions[currentIdx];
+            renderQuestion();
+            updateNavigationGridItem(currentIdx);
+        }
+
+        function prevQuestion() {
+            if (currentIdx > 0) {
+                currentIdx--;
+                renderQuestion();
+                renderNavigationGrid();
+            }
+        }
+
+        function jumpToQuestion(idx) {
+            currentIdx = idx;
+            renderQuestion();
+            renderNavigationGrid();
+        }
+
+        function renderNavigationGrid() {
+            const grid = document.getElementById('navigationGrid');
+            grid.innerHTML = '';
+
+            questions.forEach((q, idx) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = "w-full aspect-square flex flex-col items-center justify-center rounded-xl font-bold text-xs transition-all relative ";
+                
+                const isSelected = idx === currentIdx;
+                const isAnswered = userAnswers[idx] !== null;
+                const isFlagged = flaggedQuestions[idx];
+
+                // Prioridad visual en los estados de la grilla
+                if (isSelected) {
+                    btn.className += "border-2 border-indigo-600 dark:border-indigo-400 text-indigo-700 dark:text-indigo-300 bg-white dark:bg-slate-800 scale-105 shadow-md ";
+                } else if (isFlagged) {
+                    btn.className += "bg-amber-500 text-white shadow-sm hover:bg-amber-600 ";
+                } else if (isAnswered) {
+                    btn.className += "bg-indigo-600 text-white shadow-sm hover:bg-indigo-700 ";
+                } else {
+                    btn.className += "bg-slate-100 hover:bg-slate-200 text-slate-500 dark:bg-slate-800 dark:text-slate-400 dark:hover:bg-slate-700 ";
+                }
+
+                // Número de pregunta
+                btn.innerText = (idx + 1).toString();
+                
+                // Si está marcada con bandera, añadir indicador diminuto adicional
+                if (isFlagged && !isSelected) {
+                    btn.innerHTML = `${idx + 1}<span class="absolute top-1 right-1 w-1.5 h-1.5 rounded-full bg-white animate-ping"></span>`;
+                }
+
+                btn.onclick = () => jumpToQuestion(idx);
+                grid.appendChild(btn);
+            });
+        }
+
+        function updateNavigationGridItem(idx) {
+            renderNavigationGrid();
+        }
+
+        function confirmSubmit() {
+            const unansweredCount = userAnswers.filter(ans => ans === null).length;
+            const modal = document.getElementById('submitModal');
+            const warningText = document.getElementById('submitModalWarningText');
+            
+            if (unansweredCount > 0) {
+                warningText.innerText = `Tienes un total de ${unansweredCount} preguntas sin contestar de las 30 disponibles. Si decides continuar, no se sumarán puntos por ellas. ¿Deseas dar por terminado el examen?`;
+            } else {
+                warningText.innerText = `¡Felicidades! Has contestado todas las preguntas del examen. ¿Deseas enviarlo ahora para obtener tu reporte de analíticas completo?`;
+            }
+            
+            modal.classList.remove('hidden');
+        }
+
+        function closeSubmitModal() {
+            document.getElementById('submitModal').classList.add('hidden');
+        }
+
+        function openResetModal() {
+            document.getElementById('resetModal').classList.remove('hidden');
+        }
+
+        function closeResetModal() {
+            document.getElementById('resetModal').classList.add('hidden');
+        }
+
+        function resetExamState() {
+            localStorage.removeItem('adultez_exam_state');
+            closeResetModal();
+            window.location.reload();
+        }
+
+        function submitExam() {
+            isTimerRunning = false;
+            clearInterval(timerInterval);
+            closeSubmitModal();
+
+            // Ocultar quiz activo y mostrar pantalla de reporte
+            document.getElementById('viewQuiz').classList.add('hidden');
+            document.getElementById('timerContainer').classList.add('hidden');
+            document.getElementById('viewResults').classList.remove('hidden');
+
+            // Calcular resultados numéricos
+            let score = 0;
+            let answeredCount = 0;
+            
+            // Métricas por categoría
+            const categoryStats = {};
+
+            questions.forEach((q, idx) => {
+                const userAns = userAnswers[idx];
+                const isCorrect = userAns === q.correct;
+                
+                if (userAns !== null) answeredCount++;
+                if (isCorrect) score++;
+
+                // Inicializar categorías de estadística
+                if (!categoryStats[q.category]) {
+                    categoryStats[q.category] = { correct: 0, total: 0 };
+                }
+                categoryStats[q.category].total++;
+                if (isCorrect) {
+                    categoryStats[q.category].correct++;
+                }
+            });
+
+            // Porcentaje global
+            const rawPct = (score / questions.length) * 100;
+            const finalPct = Math.round(rawPct);
+
+            // Inyectar datos en UI
+            document.getElementById('scorePercentage').innerText = `${finalPct}%`;
+            document.getElementById('scoreFraction').innerText = `${score} de ${questions.length}`;
+            
+            // Tiempo
+            const mins = Math.floor(timerSeconds / 60).toString().padStart(2, '0');
+            const secs = (timerSeconds % 60).toString().padStart(2, '0');
+            document.getElementById('statTime').innerText = `${mins}:${secs} min`;
+            
+            // Modo
+            document.getElementById('statMode').innerText = examMode === 'practice' ? 'Práctica' : 'Simulación';
+
+            // Estatus académico e impresiones
+            const resultTitle = document.getElementById('resultTitle');
+            const resultSubtext = document.getElementById('resultSubtext');
+            const statStatus = document.getElementById('statStatus');
+
+            if (finalPct >= 90) {
+                resultTitle.innerText = "¡Excelente Desempeño!";
+                resultSubtext.innerText = "Dominas con maestría y un alto sentido crítico los constructos de la adultez media, sus bases fisiológicas y teorías psicosociales.";
+                statStatus.innerText = "Sobresaliente";
+                statStatus.className = "font-bold text-lg sm:text-xl text-emerald-400";
+                setTimeout(() => { triggerConfetti(); }, 400);
+            } else if (finalPct >= 70) {
+                resultTitle.innerText = "¡Buen Trabajo!";
+                resultSubtext.innerText = "Posees bases sólidas para entender las etapas del ciclo vital maduro. Abre la 'Guía de Repaso' para pulir los conceptos donde tuviste errores.";
+                statStatus.innerText = "Aprobado";
+                statStatus.className = "font-bold text-lg sm:text-xl text-amber-400";
+            } else {
+                resultTitle.innerText = "Sigue Repasando";
+                resultSubtext.innerText = "La psicología evolutiva tiene bastantes autores clave (Schaie, Jung, Ryff). Aprovecha la 'Guía de Repaso' para estudiar solo lo que fallaste.";
+                statStatus.innerText = "No Aprobado";
+                statStatus.className = "font-bold text-lg sm:text-xl text-rose-400";
+            }
+
+            // Hallar mejor categoría
+            let bestCat = "N/A";
+            let maxCatPct = -1;
+            for (let cat in categoryStats) {
+                const pct = (categoryStats[cat].correct / categoryStats[cat].total) * 100;
+                if (pct > maxCatPct) {
+                    maxCatPct = pct;
+                    bestCat = cat;
+                }
+            }
+            document.getElementById('statBestCategory').innerText = bestCat;
+
+            // Renderizar tarjetas por categoría de estadísticas
+            renderCategoryBars(categoryStats);
+
+            // Renderizar listado para revisión de reactivos
+            renderReviewList();
+        }
+
+        function renderCategoryBars(categoryStats) {
+            const container = document.getElementById('categoryStatsContainer');
+            container.innerHTML = '';
+
+            for (let cat in categoryStats) {
+                const data = categoryStats[cat];
+                const pct = Math.round((data.correct / data.total) * 100);
+                
+                const card = document.createElement('div');
+                card.className = "p-4 bg-slate-50 dark:bg-slate-700/30 rounded-2xl border border-slate-100 dark:border-slate-800 space-y-2";
+                
+                let barColor = 'bg-indigo-600';
+                if (pct >= 85) barColor = 'bg-emerald-500';
+                else if (pct >= 60) barColor = 'bg-amber-500';
+                else barColor = 'bg-rose-500';
+
+                card.innerHTML = `
+                    <div class="flex justify-between items-center text-xs">
+                        <span class="font-bold text-slate-800 dark:text-slate-200">${cat}</span>
+                        <span class="font-semibold text-slate-500 dark:text-slate-400">${data.correct} de ${data.total} (${pct}%)</span>
+                    </div>
+                    <div class="w-full bg-slate-200 dark:bg-slate-700 h-2.5 rounded-full overflow-hidden">
+                        <div class="${barColor} h-2.5 rounded-full" style="width: ${pct}%"></div>
+                    </div>
+                `;
+                container.appendChild(card);
+            }
+        }
+
+        // Abrir la guía de estudio personalizada (Solo preguntas incorrectas o vacías)
+        function openStudyGuideModal() {
+            const listContainer = document.getElementById('studyGuideList');
+            listContainer.innerHTML = '';
+
+            let wrongCount = 0;
+
+            questions.forEach((q, idx) => {
+                const userAns = userAnswers[idx];
+                const isCorrect = userAns === q.correct;
+
+                // Solo incluir reactivos incorrectos o no contestados
+                if (!isCorrect) {
+                    wrongCount++;
+                    const item = document.createElement('div');
+                    item.className = "p-4 bg-slate-50 dark:bg-slate-750 rounded-2xl border border-rose-100 dark:border-rose-900/30 space-y-3";
+                    
+                    const userSelectionLabel = userAns !== null ? String.fromCharCode(65 + userAns) : "Ninguna";
+                    const correctSelectionLabel = String.fromCharCode(65 + q.correct);
+
+                    item.innerHTML = `
+                        <div class="flex items-start gap-3">
+                            <span class="w-6 h-6 shrink-0 rounded-full bg-rose-100 dark:bg-rose-950/70 text-rose-700 dark:text-rose-400 flex items-center justify-center font-bold text-xs mt-0.5">
+                                ${q.id}
+                            </span>
+                            <div class="space-y-1">
+                                <h4 class="font-bold text-sm text-slate-800 dark:text-slate-200 leading-normal">${q.text}</h4>
+                                <span class="inline-block px-2 py-0.5 rounded bg-slate-200 text-slate-600 dark:bg-slate-800 dark:text-slate-400 font-bold text-[9px] uppercase tracking-wider">${q.category}</span>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                            <div class="p-2.5 rounded-lg bg-white dark:bg-slate-800 border dark:border-slate-700">
+                                <span class="text-slate-400 text-[10px] block font-semibold uppercase">Tu Respuesta:</span>
+                                <span class="font-bold text-rose-600 dark:text-rose-400 flex items-center gap-1.5 mt-0.5">
+                                    <span class="bg-rose-100 dark:bg-rose-950/60 w-4 h-4 rounded flex items-center justify-center font-bold text-[10px]">${userSelectionLabel}</span>
+                                    ${userAns !== null ? q.options[userAns] : 'Dejada en blanco'}
+                                </span>
+                            </div>
+                            <div class="p-2.5 rounded-lg bg-white dark:bg-slate-800 border dark:border-slate-700">
+                                <span class="text-slate-400 text-[10px] block font-semibold uppercase">Respuesta Correcta:</span>
+                                <span class="font-bold text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5 mt-0.5">
+                                    <span class="bg-emerald-100 dark:bg-emerald-950/60 w-4 h-4 rounded flex items-center justify-center font-bold text-[10px]">${correctSelectionLabel}</span>
+                                    ${q.options[q.correct]}
+                                </span>
+                            </div>
+                        </div>
+                        <div class="p-3 bg-indigo-50/30 dark:bg-indigo-950/15 rounded-xl border border-indigo-100/50 dark:border-indigo-900/20 text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                            <span class="font-bold text-indigo-700 dark:text-indigo-400 block text-[10px] uppercase mb-1">Fundamento Académico:</span>
+                            ${q.explanation}
+                        </div>
+                    `;
+                    listContainer.appendChild(item);
+                }
+            });
+
+            if (wrongCount === 0) {
+                listContainer.innerHTML = `
+                    <div class="text-center py-8 space-y-3">
+                        <div class="w-16 h-16 bg-emerald-100 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400 rounded-full flex items-center justify-center mx-auto shadow-inner">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                        </div>
+                        <h4 class="font-bold text-base text-slate-800 dark:text-slate-200">¡Felicidades, Puntaje Perfecto!</h4>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 max-w-sm mx-auto">Has superado todos los reactivos correctamente. No tienes deudas teóricas que estudiar de nuevo. ¡Excelente trabajo!</p>
+                    </div>
+                `;
+            }
+
+            document.getElementById('studyGuideModal').classList.remove('hidden');
+        }
+
+        function closeStudyGuideModal() {
+            document.getElementById('studyGuideModal').classList.add('hidden');
+        }
+
+        function renderReviewList() {
+            const container = document.getElementById('reviewContainer');
+            container.innerHTML = '';
+
+            questions.forEach((q, idx) => {
+                const userAns = userAnswers[idx];
+                const isCorrect = userAns === q.correct;
+                const isFlagged = flaggedQuestions[idx];
+
+                // Filtros lógicos aplicables en UI
+                if (reviewFilter === 'correct' && !isCorrect) return;
+                if (reviewFilter === 'incorrect' && isCorrect) return;
+                if (reviewFilter === 'flagged' && !isFlagged) return;
+
+                const card = document.createElement('div');
+                card.className = "border rounded-2xl bg-white dark:bg-slate-800 overflow-hidden shadow-sm ";
+                
+                if (userAns === null) {
+                    card.className += "border-slate-200 dark:border-slate-700";
+                } else if (isCorrect) {
+                    card.className += "border-emerald-200 dark:border-emerald-800/40";
+                } else {
+                    card.className += "border-rose-200 dark:border-rose-800/40";
+                }
+
+                const userSelectionLabel = userAns !== null ? String.fromCharCode(65 + userAns) : "Ninguna";
+                const correctSelectionLabel = String.fromCharCode(65 + q.correct);
+
+                card.innerHTML = `
+                    <!-- Encabezado del acordeón -->
+                    <button onclick="toggleAccordion('acc-${idx}')" class="w-full text-left p-4 flex items-center justify-between gap-4 hover:bg-slate-50 dark:hover:bg-slate-700/30 transition-colors">
+                        <div class="flex items-start gap-3">
+                            <span class="w-6 h-6 shrink-0 rounded-full flex items-center justify-center font-bold text-xs mt-0.5
+                                ${userAns === null ? 'bg-slate-200 text-slate-600 dark:bg-slate-700 dark:text-slate-400' : isCorrect ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-400' : 'bg-rose-100 text-rose-700 dark:bg-rose-950/50 dark:text-rose-400'}">
+                                ${q.id}
+                            </span>
+                            <div>
+                                <h4 class="font-semibold text-sm text-slate-800 dark:text-slate-200 leading-normal line-clamp-2 md:line-clamp-none">${q.text}</h4>
+                                <div class="flex flex-wrap gap-2 mt-1.5 text-[10px] font-bold">
+                                    <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-500 dark:bg-slate-700 dark:text-slate-400 uppercase">${q.category}</span>
+                                    ${isFlagged ? '<span class="px-2 py-0.5 rounded bg-amber-100 text-amber-700 dark:bg-amber-950/40 dark:text-amber-400 uppercase">Marcada</span>' : ''}
+                                </div>
+                            </div>
+                        </div>
+                        <div class="shrink-0 text-slate-400">
+                            <svg id="arrow-acc-${idx}" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 transform transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                            </svg>
+                        </div>
+                    </button>
+                    
+                    <!-- Cuerpo del acordeón -->
+                    <div id="acc-${idx}" class="hidden p-4 border-t border-slate-100 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30 text-xs sm:text-sm space-y-3">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div class="p-3 rounded-xl bg-white dark:bg-slate-800 border dark:border-slate-700">
+                                <span class="text-xs text-slate-400 block mb-0.5">Tu respuesta:</span>
+                                <span class="font-bold text-slate-800 dark:text-slate-200 flex items-center gap-1.5">
+                                    ${userAns !== null ? `<span class="bg-indigo-100 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-400 w-5 h-5 rounded flex items-center justify-center font-bold text-xs">${userSelectionLabel}</span> ${q.options[userAns]}` : '<span class="text-rose-500">No contestada</span>'}
+                                </span>
+                            </div>
+                            <div class="p-3 rounded-xl bg-white dark:bg-slate-800 border dark:border-slate-700">
+                                <span class="text-xs text-slate-400 block mb-0.5">Respuesta correcta:</span>
+                                <span class="font-bold text-slate-800 dark:text-slate-200 flex items-center gap-1.5">
+                                    <span class="bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400 w-5 h-5 rounded flex items-center justify-center font-bold text-xs">${correctSelectionLabel}</span> 
+                                    ${q.options[q.correct]}
+                                </span>
+                            </div>
+                        </div>
+                        <div class="p-4 rounded-xl bg-indigo-50/20 dark:bg-indigo-950/10 border border-indigo-100/50 dark:border-indigo-900/30">
+                            <h5 class="font-bold text-indigo-700 dark:text-indigo-400 text-xs mb-1 uppercase">Sustento Teórico del Reactivo</h5>
+                            <p class="text-slate-600 dark:text-slate-300 leading-relaxed text-xs sm:text-sm">${q.explanation}</p>
+                        </div>
+                    </div>
+                `;
+
+                container.appendChild(card);
+            });
+        }
+
+        // Manejo de acordeón colapsable
+        function toggleAccordion(id) {
+            const body = document.getElementById(id);
+            const arrow = document.getElementById(`arrow-${id}`);
+            
+            const isHidden = body.classList.contains('hidden');
+            if (isHidden) {
+                body.classList.remove('hidden');
+                arrow.classList.add('rotate-180');
+            } else {
+                body.classList.add('hidden');
+                arrow.classList.remove('rotate-180');
+            }
+        }
+
+        // Acciones para los botones de filtros
+        function filterReview(mode) {
+            reviewFilter = mode;
+            
+            ['all', 'correct', 'incorrect', 'flagged'].forEach(m => {
+                const btn = document.getElementById(`filterBtn-${m}`);
+                if (m === mode) {
+                    btn.className = "px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-700 shadow-sm text-slate-800 dark:text-white";
+                } else {
+                    btn.className = "px-3 py-1.5 rounded-lg text-xs font-semibold hover:bg-white dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300";
+                }
+            });
+
+            renderReviewList();
+        }
+
+        // Sistema dinámico de partículas para festejo de resultados sobresalientes
+        function triggerConfetti() {
+            const canvas = document.getElementById('confettiCanvas');
+            const ctx = canvas.getContext('2d');
+            
+            const resizeCanvas = () => {
+                const rect = canvas.parentNode.getBoundingClientRect();
+                canvas.width = rect.width;
+                canvas.height = rect.height;
+            };
+            resizeCanvas();
+            window.addEventListener('resize', resizeCanvas);
+
+            const colors = ['#4f46e5', '#10b981', '#f59e0b', '#ec4899', '#3b82f6'];
+            const particles = [];
+
+            for (let i = 0; i < 120; i++) {
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * -10,
+                    size: Math.random() * 6 + 4,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    speedY: Math.random() * 2 + 1.5,
+                    speedX: (Math.random() - 0.5) * 1.5,
+                    rotation: Math.random() * 360,
+                    rotationSpeed: Math.random() * 3 - 1.5
+                });
+            }
+
+            let animationFrameId;
+
+            function drawConfetti() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                let active = false;
+
+                particles.forEach(p => {
+                    p.y += p.speedY;
+                    p.x += p.speedX;
+                    p.rotation += p.rotationSpeed;
+
+                    if (p.y < canvas.height) {
+                        active = true;
+                        ctx.save();
+                        ctx.translate(p.x, p.y);
+                        ctx.rotate((p.rotation * Math.PI) / 180);
+                        ctx.fillStyle = p.color;
+                        ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size);
+                        ctx.restore();
+                    }
+                });
+
+                if (active) {
+                    animationFrameId = requestAnimationFrame(drawConfetti);
+                } else {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                    cancelAnimationFrame(animationFrameId);
+                }
+            }
+            drawConfetti();
+        }
+    </script>
+</body>
+</html>
